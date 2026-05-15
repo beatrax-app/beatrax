@@ -32,6 +32,14 @@ it('parses a USD amount with the ISO symbol: $ 12,99 → 1299', function (): voi
     expect($parser->parse('$ 12,99'))->toBe(1299);
 })->group('phase-3');
 
+it('parses a Dutch thousands+decimal amount: 1396.85 → 139685', function (): void {
+    $parser = new IcsAmountParser;
+
+    expect($parser->parse('1396.85'))->toBe(139685);
+    expect($parser->parse('€ 1396.85'))->toBe(139685);
+    expect($parser->parse('€ 2.500,00'))->toBe(250000);
+})->group('phase-3');
+
 it('rejects a malformed amount string by throwing InvalidAmountException', function (): void {
     $parser = new IcsAmountParser;
 
