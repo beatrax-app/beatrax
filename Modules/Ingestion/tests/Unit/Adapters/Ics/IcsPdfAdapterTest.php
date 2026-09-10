@@ -199,9 +199,10 @@ it('parses the six empirical summary amounts column-by-column from the four-toke
 
     expect($metadata)->toBeInstanceOf(StatementSummaryData::class);
     /** @var StatementSummaryData $metadata */
-    // Balances are signed negative because a debit is owed to ICS. The
-    // numbers come off page 1's four-column header, which reads
-    // `€ 512.38 Af  € 512.38 Bij  € 1396.85 Af  € 1396.85 Af`.
+    // Both balances are signed negative because both are marked `Af`, which is
+    // owed to ICS. The numbers come off page 1's four-column header, which
+    // reads `€ 512.38 Af  € 512.38 Bij  € 1396.85 Af  € 1396.85 Af` — every
+    // column of it in the direction the fixed per-column sign assumed.
     expect($metadata->openingBalanceMinor)->toBe(-51238);
     expect($metadata->closingBalanceMinor)->toBe(-139685);
 
