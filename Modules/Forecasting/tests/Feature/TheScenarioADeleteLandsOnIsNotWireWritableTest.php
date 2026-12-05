@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
+use Illuminate\Foundation\Testing\TestCase;
 use Modules\Core\Models\User;
 use Modules\Forecasting\Models\ForecastScenario;
 use Tests\Helpers\LivewireRoundTrip;
@@ -29,18 +29,15 @@ beforeEach(function (): void {
     $this->neighbor = ForecastScenario::factory()->create(['user_id' => $this->user->id, 'name' => 'Neighbour']);
 });
 
-function scenarioSidebarSnapshot(int $scenarioId): string
+function scenarioSidebarSnapshot(TestCase $test, int $scenarioId): string
 {
-    return LivewireRoundTrip::snapshotFor(
-        (string) Livewire::mount('forecasting.scenario-editor-sidebar', ['scenarioId' => $scenarioId]),
-        'forecasting.scenario-editor-sidebar',
-    );
+    return LivewireRoundTrip::snapshotOf($test, 'forecasting.scenario-editor-sidebar', ['scenarioId' => $scenarioId]);
 }
 
 it('refuses a payload that moves the delete onto a second scenario', function (): void {
     LivewireRoundTrip::tamper(
         $this,
-        scenarioSidebarSnapshot($this->onScreen->id),
+        scenarioSidebarSnapshot($this, $this->onScreen->id),
         ['scenarioId' => $this->neighbor->id],
         [['path' => '', 'method' => 'deleteScenario', 'params' => []]],
     )->assertForbidden();
@@ -52,7 +49,7 @@ it('refuses a payload that moves the delete onto a second scenario', function ()
 it('still deletes the scenario the sidebar was mounted for', function (): void {
     LivewireRoundTrip::tamper(
         $this,
-        scenarioSidebarSnapshot($this->onScreen->id),
+        scenarioSidebarSnapshot($this, $this->onScreen->id),
         [],
         [['path' => '', 'method' => 'deleteScenario', 'params' => []]],
     )->assertOk();

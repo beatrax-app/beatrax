@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Helpers;
 
 use Illuminate\Foundation\Testing\TestCase;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Modules\Core\Public\Support\PatternScan;
@@ -53,6 +55,23 @@ final class LivewireRoundTrip
         array $calls = [],
     ): TestResponse {
         return self::post($test, $snapshot, $updates, $calls);
+    }
+
+    // Livewire refuses a snapshot whose route is not the one it was drawn on, so a
+    // component no page reaches on its own is drawn on a page made for it.
+    /**
+     * @param  array<string, mixed>  $params
+     */
+    public static function snapshotOf(TestCase $test, string $component, array $params = []): string
+    {
+        Route::get('/livewire-round-trip', static fn (): string => Blade::render(
+            '@livewire($component, $params)',
+            ['component' => $component, 'params' => $params],
+        ));
+
+        $html = $test->get('/livewire-round-trip')->assertOk()->getContent();
+
+        return self::snapshotFor(is_string($html) ? $html : '', $component);
     }
 
     // A page carries one wire:snapshot per component on it, so the wanted one

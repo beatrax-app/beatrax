@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
+use Illuminate\Foundation\Testing\TestCase;
 use Modules\Core\Models\User;
 use Modules\Import\Public\Services\BuildConsolidatedPreviewQuery;
 use Tests\Helpers\LivewireRoundTrip;
@@ -26,18 +26,15 @@ beforeEach(function (): void {
     $this->actingAs($this->user);
 });
 
-function firstImportStepSnapshot(): string
+function firstImportStepSnapshot(TestCase $test): string
 {
-    return LivewireRoundTrip::snapshotFor(
-        (string) Livewire::mount('onboarding.steps.first-import-step'),
-        'onboarding.steps.first-import-step',
-    );
+    return LivewireRoundTrip::snapshotOf($test, 'onboarding.steps.first-import-step');
 }
 
 it('refuses a payload that names its own preview row count', function (): void {
     LivewireRoundTrip::tamper(
         $this,
-        firstImportStepSnapshot(),
+        firstImportStepSnapshot($this),
         ['expandedRowCount' => ['camt053' => 1_000_000]],
     )->assertForbidden();
 });
@@ -45,7 +42,7 @@ it('refuses a payload that names its own preview row count', function (): void {
 it('refuses a payload that names one section row count', function (): void {
     LivewireRoundTrip::tamper(
         $this,
-        firstImportStepSnapshot(),
+        firstImportStepSnapshot($this),
         ['expandedRowCount.camt053' => 1_000_000],
     )->assertForbidden();
 });
@@ -53,7 +50,7 @@ it('refuses a payload that names one section row count', function (): void {
 it('still grows the slice through loadMoreRows', function (): void {
     $response = LivewireRoundTrip::tamper(
         $this,
-        firstImportStepSnapshot(),
+        firstImportStepSnapshot($this),
         [],
         [['path' => '', 'method' => 'loadMoreRows', 'params' => ['camt053']]],
     )->assertOk();

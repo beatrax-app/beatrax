@@ -49,15 +49,13 @@ final class Fmt
     {
         $marks = Locale::tryFrom(self::locale()) ?? Locale::En;
 
-        // ICU rounds a half to even and keeps the sign of a figure that rounds
-        // away to zero; number_format() rounds a half away from zero and drops
-        // that sign, so 1280 bytes read "1,2 KB" on a desktop and "1,3 KB" on
-        // the phone beside it.
+        // ICU rounds a half to even; number_format() rounds a half away from zero,
+        // so 1280 bytes read "1,2 KB" on a desktop and "1,3 KB" on the phone
+        // beside it. A figure that rounds away to zero carries no sign in either.
         $rounded = is_int($value) ? $value : round($value, $decimals, \RoundingMode::HalfEven);
         $digits = number_format($rounded, $decimals, $marks->decimalMark(), $marks->groupMark());
-        $negative = is_float($rounded) ? fdiv(1.0, $rounded) < 0 : $rounded < 0;
 
-        return $negative ? $marks->minusSign().ltrim($digits, '-') : $digits;
+        return $rounded < 0 ? $marks->minusSign().ltrim($digits, '-') : $digits;
     }
 
     // A decimal a caller already holds as an exact string, written with the

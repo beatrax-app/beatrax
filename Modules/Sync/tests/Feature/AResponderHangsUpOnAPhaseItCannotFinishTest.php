@@ -360,7 +360,7 @@ it('keeps a pending wrap when the peer answers the acknowledgement with somethin
         'blob' => json_encode(['type' => GdkEpochDeliveryGateway::MSG_EPOCH_WRAP, 'epoch_id' => 4], JSON_THROW_ON_ERROR),
         'created_at' => '2026-09-01T10:10:00Z',
         'delivered_at' => null,
-        'expires_at' => '2026-10-01T10:10:00Z',
+        'expires_at' => '2099-01-01T00:00:00Z',
     ]);
 
     $logger = new RecordingLogger;

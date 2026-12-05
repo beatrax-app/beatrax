@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Bus;
 use Livewire\Livewire;
 use Modules\Chains\Internal\Jobs\ResolveChainLinksJob;
@@ -174,8 +173,11 @@ it('cross-user import access is blocked', function (): void {
     $this->actingAs($otherUser);
 
     Livewire::test(PreviewWizard::class, ['id' => $preview->importRunId])
-        ->call('confirm');
-})->throws(ModelNotFoundException::class);
+        ->assertNotFound();
+
+    expect(ImportRun::query()->withoutGlobalScopes()->find($preview->importRunId)?->status)->toBe('previewed')
+        ->and(Transaction::query()->withoutGlobalScopes()->count())->toBe(0);
+});
 
 it('returns inserted_count plus duplicate_count when an already-confirmed run is re-confirmed', function (): void {
     /** @var RunsImports $importer */

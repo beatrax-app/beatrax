@@ -7,7 +7,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Calendar\Internal\Dto\CalendarDayDto;
 use Modules\Calendar\Internal\Services\CalendarQuery;
 use Modules\Core\Models\User;
-use Modules\Core\Public\Contracts\Clock;
 use Modules\Recurring\Models\RecurringSeries;
 
 uses(RefreshDatabase::class);
@@ -21,19 +20,11 @@ uses(RefreshDatabase::class);
 
 const TGD_TODAY = '2026-09-11';
 
+// The whole clock, not just the app's: a series is drawn only from the day it was
+// created, and that stamp is written by Eloquent.
 function tgdFreezeClock(string $date): void
 {
-    $frozen = CarbonImmutable::parse($date.' 09:00:00');
-
-    app()->instance(Clock::class, new class($frozen) implements Clock
-    {
-        public function __construct(private CarbonImmutable $at) {}
-
-        public function now(): CarbonImmutable
-        {
-            return $this->at;
-        }
-    });
+    CarbonImmutable::setTestNow($date.' 09:00:00');
 }
 
 function tgdUser(): User
