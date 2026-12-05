@@ -522,10 +522,10 @@ The wording is the whole problem, so it was researched before it was coded, and
 the two senders came back differently.
 
 **ICS states its direction, and this repository already holds the proof.**
-`Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt` is the redacted
-extraction of a real Mijn ICS statement: every figure on it is printed positive
+`Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt` is an invented
+statement in the layout Mijn ICS prints: every figure on it is printed positive
 with `Af` or `Bij` beside it, on the transaction rows and on the four summary
-columns alike — `512.38 Bij` for a payment received, `43,71 Af` for a charge.
+columns alike — `512,38 Bij` for a payment received, `55,56 Af` for a charge.
 `IcsPdfAdapter` has read that grammar since it shipped; the notification matcher
 never did. It does now, case-sensitively and anchored on the end of the figure's
 own line, because `bij` is also the commonest Dutch preposition and
@@ -591,14 +591,14 @@ statement row leaves null.
 ### The euro column is the settled leg on both sides of one charge
 
 An ICS card bills in euros. The statement prints a foreign charge in two
-columns — `Bedrag in vreemde valuta` and `Bedrag in euro's`, `50,00 USD` and
-`43,71` on the same row — and `IcsPdfAdapter` stores the first as the native leg
+columns — `Bedrag in vreemde valuta` and `Bedrag in euro's`, `64,00 USD` and
+`55,56` on the same row — and `IcsPdfAdapter` stores the first as the native leg
 and the second as the settled one, which is what the card actually moved.
 
 The notification matcher stored the **foreign** figure as both legs. So one
 foreign charge was a different amount of money depending on which source
-imported it: `-5000 USD / -5000 USD` from the mail against
-`-5000 USD / -4371 EUR` from the statement covering it. The settled leg is the
+imported it: `-6400 USD / -6400 USD` from the mail against
+`-6400 USD / -5556 EUR` from the statement covering it. The settled leg is the
 pair every balance, budget and forecast sums —
 [`TransactionAmount::relate()`](../../architecture/ingestion-pipeline.md) owns
 both legs and the rate between them — and it is **outside** the fingerprint, so

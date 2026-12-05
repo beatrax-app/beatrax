@@ -103,8 +103,8 @@ present key means it did not, by that many minor units.
 A difference is never corrected. The rows stay as the file wrote them and both
 balances stay as the file stated them; the parser's job is to notice at the
 time, not to make the file agree with itself. Both shipped bank fixtures —
-`tests/fixtures/asn-camt053-sample-1.xml` (229 entries, €1843.62 → €723.91) and
-`tests/fixtures/asn-mt940-sample-1.sta` (12 entries, €1 000,00 → −€805,38) —
+`tests/fixtures/asn-camt053-sample-1.xml` (229 entries, €1 843,62 → €723,91) and
+`tests/fixtures/asn-mt940-sample-1.sta` (12 entries, €1 000,00 → −€326,13) —
 reconcile exactly, and a test pins that they still do.
 
 ## Where a reader meets it

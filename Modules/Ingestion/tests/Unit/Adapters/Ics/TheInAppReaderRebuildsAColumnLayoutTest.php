@@ -14,7 +14,7 @@ use Modules\Ingestion\Public\Services\HeaderSniffer;
 // The committed scenario-1 PDF writes each row as one string, which is the easy
 // case for any reader. A real issuer's report generator writes each CELL at its
 // own position, in a Flate-compressed stream — so this file renders the real
-// anonymised statement into that shape and reads it back.
+// sample statement into that shape and reads it back.
 function columnLayoutStatementPdf(): string
 {
     $source = file_get_contents(base_path('Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt'));
@@ -110,7 +110,7 @@ afterEach(function (): void {
     @unlink($this->statement);
 });
 
-it('recovers the real statement from a per-cell PDF exactly as the committed text does', function (): void {
+it('recovers the sample statement from a per-cell PDF exactly as the committed text does', function (): void {
     // The committed .txt is a real pdftotext -layout extraction of a real
     // statement, so it is the answer the desktop gives. The device path has to
     // reach the same 38 rows from the same statement rendered as coordinates.
@@ -140,13 +140,13 @@ it('recovers the real statement from a per-cell PDF exactly as the committed tex
 })->group('phase-3');
 
 it('keeps a space between the settled amount and its direction marker', function (): void {
-    // smalot's own getText() renders these two cells as `5,17Af`, and
+    // smalot's own getText() renders these two cells as `6,10Af`, and
     // looksLikeTransactionRow() then does not see a transaction at all — the
     // purchase leaves the import with no row and no error. The reader's
     // one-space floor between columns is what stands in the way.
     $text = (new PdfTextExtractor('/usr/bin/this-binary-does-not-exist'))->extract($this->statement);
 
-    expect($text)->toMatch('/\s5,17\s+Af\b/');
-    expect($text)->toMatch('/\s21,78\s+Af\b/');
+    expect($text)->toMatch('/\s6,10\s+Af\b/');
+    expect($text)->toMatch('/\s17,95\s+Af\b/');
     expect($text)->not->toMatch('/\d,\d{2}(Af|Bij)/');
 })->group('phase-3');

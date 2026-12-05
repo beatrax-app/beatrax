@@ -21,13 +21,13 @@ it('accepts a new per-user alias via the Eloquent model', function (): void {
     $alias = MerchantAlias::create([
         'user_id' => $user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE *0123',
-        'generalized_pattern' => 'bck*shell DOKTER LINDE',
-        'friendly_name' => 'Shell DOKTER LINDE',
+        'generalized_pattern' => 'bck*shell dokter linde',
+        'friendly_name' => 'Shell Dokter Linde',
         'merged_from' => null,
     ]);
 
     expect($alias->id)->toBeGreaterThan(0);
-    expect($alias->fresh()->friendly_name)->toBe('Shell DOKTER LINDE');
+    expect($alias->fresh()->friendly_name)->toBe('Shell Dokter Linde');
 });
 
 it('rejects a duplicate (user_id, pattern) tuple via the UNIQUE index', function (): void {

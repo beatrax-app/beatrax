@@ -35,7 +35,7 @@ const RANM_BASELINE_DAY = '2026-04-01';
 
 const RANM_BANK_OPENING_MINOR = 200_000;
 
-const RANM_FUNDING_MINOR = 60593;
+const RANM_FUNDING_MINOR = 60_593;
 
 beforeEach(function (): void {
     CarbonImmutable::setTestNow(RANM_TODAY.' 09:00:00');

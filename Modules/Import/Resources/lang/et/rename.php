@@ -6,7 +6,7 @@ return [
     'heading' => 'Nimeta see vastaspool ümber',
     'raw_label' => 'Mõistatuslik kood (sinu väljavõttelt)',
     'friendly_label' => 'Inimloetav nimi',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Jäta „:raw“ meelde selle nimega',
     'remember_help' => 'Edaspidised impordid saavad sama nime automaatselt.',

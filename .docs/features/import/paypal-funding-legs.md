@@ -11,8 +11,8 @@ in the same breath. The CSV records that as two rows sharing a
 
 | Row | `Omschrijving` | `Bruto` | `Reference Txn ID` |
 | --- | --- | --- | --- |
-| parent | `Express Checkout-betaling` | `-12,49` | (a billing-agreement id) |
-| funding leg | `Algemene kaartstorting` | `12,49` | the parent's `Transactiereferentie` |
+| parent | `Express Checkout-betaling` | `-10,21` | (a billing-agreement id) |
+| funding leg | `Algemene kaartstorting` | `10,21` | the parent's `Transactiereferentie` |
 
 A currency conversion adds a third and fourth row, `Algemene
 valutaomrekening`, one per denomination, both pointing at the same parent.
@@ -39,7 +39,7 @@ PayPal — the same movement the bank statement records as a direct debit. Folde
 into the parent it contributed nothing at all, because only `ChildFx` children
 change the parent's amounts. The leg vanished, and the bank-side debit was left
 with nothing to pair against, so its euros were counted a second time. On the
-regression fixture pair that made net worth `-€1211.86` where the truth is
+regression fixture pair that made net worth `-€1,211.86` where the truth is
 `-€605.93`, exactly double the €605.93 of funding.
 
 Both are now `Parent` with `TransactionType::TransferIn`, so `TransferPairer`

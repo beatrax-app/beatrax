@@ -25,8 +25,8 @@ it('parses signed and unsigned comma-decimal amounts to integer minor units', fu
     'trailing whitespace stripped' => ['-123,45 ', -12345],
     'leading whitespace stripped' => [' 99,99', 9999],
     'large value' => ['1234567,89', 123456789],
-    'fixture sample — -9,27' => ['-9,27', -927],
-    'fixture sample — -10,46' => ['-10,46', -1046],
+    'fixture sample — -10,06' => ['-10,06', -1006],
+    'fixture sample — -11,35' => ['-11,35', -1135],
 ])->group('phase-4');
 
 it('rejects malformed amount strings', function (string $raw): void {

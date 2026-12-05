@@ -6,7 +6,7 @@ return [
     'heading' => 'Byt namn på den här motparten',
     'raw_label' => 'Kryptisk kod (från ditt kontoutdrag)',
     'friendly_label' => 'Begripligt namn',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Kom ihåg ":raw" som det här namnet',
     'remember_help' => 'Framtida importer får samma namn automatiskt.',

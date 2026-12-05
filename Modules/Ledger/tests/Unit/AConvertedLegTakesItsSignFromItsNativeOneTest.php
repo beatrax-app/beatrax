@@ -25,10 +25,10 @@ it('turns a settled debit against a native credit into a settled credit', functi
 });
 
 it('leaves a pair that already agrees exactly where it was', function (): void {
-    $amount = TransactionAmount::relate(-1046, 'USD', -927, 'EUR');
+    $amount = TransactionAmount::relate(-1135, 'USD', -1006, 'EUR');
 
-    expect($amount->settledAmountMinor)->toBe(-927);
-    expect($amount->fxRateUsed)->toBe('0.88623327');
+    expect($amount->settledAmountMinor)->toBe(-1006);
+    expect($amount->fxRateUsed)->toBe('0.88634361');
 });
 
 it('leaves a same-currency settled leg free to differ from its native one', function (): void {

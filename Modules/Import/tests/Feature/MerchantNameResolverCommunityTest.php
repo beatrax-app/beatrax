@@ -19,7 +19,7 @@ it('returns null when no aliases and no community rows match', function (): void
     /** @var MerchantNameResolver $resolver */
     $resolver = $this->app->make(MerchantNameResolver::class);
 
-    expect($resolver->resolve('SHELL PIETER X', $this->user->id))->toBeNull();
+    expect($resolver->resolve('SHELL DOKTER X', $this->user->id))->toBeNull();
 });
 
 it('returns the community-exact name when only a community row matches', function (): void {
@@ -27,9 +27,9 @@ it('returns the community-exact name when only a community row matches', functio
     $db = $this->app->make(DatabaseManager::class);
     $db->connection()->table('community_merchant_mappings')->insert([
         'user_id' => null,
-        'pattern' => 'SHELL PIETER X',
-        'generalized_pattern' => 'shell pieter',
-        'name' => 'Shell — DOKTER LINDE',
+        'pattern' => 'SHELL DOKTER X',
+        'generalized_pattern' => 'shell dokter',
+        'name' => 'Shell — Dokter Lindeboomstraat',
         'category' => null,
         'region' => 'NL',
         'contributor' => 'beatrax-bot',
@@ -40,7 +40,7 @@ it('returns the community-exact name when only a community row matches', functio
     /** @var MerchantNameResolver $resolver */
     $resolver = $this->app->make(MerchantNameResolver::class);
 
-    expect($resolver->resolve('SHELL PIETER X', $this->user->id))->toBe('Shell — DOKTER LINDE');
+    expect($resolver->resolve('SHELL DOKTER X', $this->user->id))->toBe('Shell — Dokter Lindeboomstraat');
 });
 
 it('returns the community-generalized name when only the generalized pattern matches', function (): void {
@@ -49,8 +49,8 @@ it('returns the community-generalized name when only the generalized pattern mat
     $db->connection()->table('community_merchant_mappings')->insert([
         'user_id' => null,
         'pattern' => 'BCK*SHELL ROOT',
-        'generalized_pattern' => 'shell pieter',
-        'name' => 'Shell — Pieter (generalized)',
+        'generalized_pattern' => 'shell dokter',
+        'name' => 'Shell — Dokter (generalized)',
         'category' => null,
         'region' => 'NL',
         'contributor' => 'beatrax-bot',
@@ -61,7 +61,7 @@ it('returns the community-generalized name when only the generalized pattern mat
     /** @var MerchantNameResolver $resolver */
     $resolver = $this->app->make(MerchantNameResolver::class);
 
-    expect($resolver->resolve('BCK*SHELL DOKTER LINDE *0123', $this->user->id))->toBe('Shell — Pieter (generalized)');
+    expect($resolver->resolve('BCK*SHELL DOKTER LINDE *0123', $this->user->id))->toBe('Shell — Dokter (generalized)');
 });
 
 it('lets a user-exact alias win over a matching community row', function (): void {

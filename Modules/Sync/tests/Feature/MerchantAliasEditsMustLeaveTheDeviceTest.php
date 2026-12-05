@@ -58,13 +58,13 @@ it('records an inline pattern edit in the op log instead of keeping it on one de
     Livewire::actingAs($this->user)
         ->test(AliasesSettingsPage::class)
         ->call('startEdit', $alias->id)
-        ->set('editingPattern', 'shell pieter')
+        ->set('editingPattern', 'shell dokter')
         ->call('saveAlias', $alias->id);
 
     Event::assertDispatched(EntityMutated::class, static fn (EntityMutated $event): bool => $event->table === 'merchant_aliases'
         && $event->pk === $alias->id
         && $event->mutationType === 'edit'
-        && ($event->dirtyFields['generalized_pattern'] ?? null) === 'shell pieter');
+        && ($event->dirtyFields['generalized_pattern'] ?? null) === 'shell dokter');
 });
 
 // The rename popover on the preview screen, which is where most aliases are

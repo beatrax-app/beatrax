@@ -30,7 +30,7 @@ it('reports its stable format identifier', function (): void {
     expect($this->adapter->format())->toBe(CsvPresetRegistry::ASN);
 });
 
-it('parses the real fixture into SourceTransactionDtos', function (): void {
+it('parses the sample fixture into SourceTransactionDtos', function (): void {
     $dtos = iterator_to_array(
         $this->adapter->parse(base_path('tests/fixtures/asn-sample-1.csv'), $this->resolver),
         preserve_keys: false,
@@ -59,9 +59,9 @@ it('decodes the first row column-by-column against the empirical layout', functi
     expect($first->postedAt->toDateString())->toBe('2026-02-02');
     expect($first->valueDate->toDateString())->toBe('2026-02-02');
     expect($first->ownIban)->toBe('NL57ASNB0123456789');
-    expect($first->counterpartyIban)->toBe('NL68BANK0000000001');
-    expect($first->counterpartyName)->toBe('KPN Mobiel');
-    expect($first->amountMinor)->toBe(-399);
+    expect($first->counterpartyIban)->toBe('NL55BANK0000000041');
+    expect($first->counterpartyName)->toBe('Albert Heijn');
+    expect($first->amountMinor)->toBe(-645);
     expect($first->currency)->toBe('EUR');
     expect($first->sourceRef)->toBe('3255644');
     expect($first->sourceRowIndex)->toBe(0);
@@ -204,7 +204,7 @@ it('parses the 19-column ASN variant (no trailing Categorie column) without erro
         expect($dtos)->toHaveCount(229);
         expect($dtos[0])->toBeInstanceOf(SourceTransactionDto::class);
         expect($dtos[0]->ownIban)->toBe('NL57ASNB0123456789');
-        expect($dtos[0]->amountMinor)->toBe(-399);
+        expect($dtos[0]->amountMinor)->toBe(-645);
         expect($dtos[0]->rawPayload)->toHaveCount(19);
     } finally {
         @unlink($tmp);

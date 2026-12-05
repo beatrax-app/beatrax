@@ -2461,7 +2461,7 @@ it('does not allow a cross-module Internal import outside the pinned production 
         'Modules/Categorization/tests/Feature/FieldProvenanceStampingTest.php -> Modules\\Ledger\\Internal\\Http\\Livewire\\TransactionDetail',
         'Modules/Categorization/tests/Feature/RuleApplierSyncCaptureTest.php -> Modules\\Sync\\Internal\\OpLog\\OpLogWriter',
         'Modules/Categorization/tests/Feature/RuleSchemaMigrationTest.php -> Modules\\Sync\\Internal\\Config\\MergeRulesRegistry',
-        // The committed real ICS statement is a .txt, not a PDF, so driving it
+        // The committed ICS statement is a .txt, not a PDF, so driving it
         // through the shipped import means standing in for the extractor and
         // forgetting the singletons holding the old one. Neither has a Public
         // seam, and a hand-built statement would not be the evidence.

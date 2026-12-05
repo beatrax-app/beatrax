@@ -46,12 +46,12 @@ it('settles a dollar purchase against the pounds the wallet actually paid it wit
     );
 
     expect($purchase->currency)->toBe('USD')
-        ->and($purchase->amountMinor)->toBe(-1046)
+        ->and($purchase->amountMinor)->toBe(-1135)
         ->and($purchase->settledCurrency)->toBe('GBP')
-        ->and($purchase->settledAmountMinor)->toBe(-805);
+        ->and($purchase->settledAmountMinor)->toBe(-873);
 });
 
-// The pair the file itself publishes is the whole rate: 8,05 over 10,46. No
+// The pair the file itself publishes is the whole rate: 8,73 over 11,35. No
 // provider is consulted and nothing is interpolated, which is the only way a
 // leg may carry a settled figure at all.
 it('takes the settled figure from the file rather than converting the native one', function (): void {
@@ -64,9 +64,9 @@ it('takes the settled figure from the file rather than converting the native one
     $events = $purchase->rawPayload['events'];
     $legs = array_map(static fn (array $event): string => $event['row']['Bruto '], $events);
 
-    expect($legs)->toContain('-8,05')
-        ->and($legs)->toContain('10,46')
-        ->and($purchase->settledAmountMinor)->toBe(-805);
+    expect($legs)->toContain('-8,73')
+        ->and($legs)->toContain('11,35')
+        ->and($purchase->settledAmountMinor)->toBe(-873);
 });
 
 // A pounds wallet that starts and ends empty nets to zero, and /reconcile
@@ -89,9 +89,9 @@ it('still settles the euro wallet in euros and closes its statement in them', fu
     $summary = $this->adapter->statementMetadata();
 
     expect($purchase->currency)->toBe('USD')
-        ->and($purchase->amountMinor)->toBe(-1046)
+        ->and($purchase->amountMinor)->toBe(-1135)
         ->and($purchase->settledCurrency)->toBe('EUR')
-        ->and($purchase->settledAmountMinor)->toBe(-927)
+        ->and($purchase->settledAmountMinor)->toBe(-1006)
         ->and($summary?->closingBalanceCurrency)->toBe('EUR')
         ->and($summary?->closingBalanceMinor)->toBe(0);
 });

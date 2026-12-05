@@ -6,7 +6,7 @@ return [
     'heading' => 'Preimenuj to nasprotno stranko',
     'raw_label' => 'Skrivnostna koda (z tvojega izpiska)',
     'friendly_label' => 'Razumljivo ime',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Zapomni si „:raw“ pod tem imenom',
     'remember_help' => 'Prihodnji uvozi samodejno dobijo isto ime.',

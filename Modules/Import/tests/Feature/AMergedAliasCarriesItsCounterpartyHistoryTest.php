@@ -49,14 +49,14 @@ beforeEach(function (): void {
     $this->shellA = MerchantAlias::create([
         'user_id' => $this->user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE A *0001',
-        'generalized_pattern' => 'shell DOKTER LINDE a',
-        'friendly_name' => 'Shell Pieter A',
+        'generalized_pattern' => 'shell dokter linde a',
+        'friendly_name' => 'Shell Dokter A',
     ]);
     $this->shellB = MerchantAlias::create([
         'user_id' => $this->user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE B *0002',
-        'generalized_pattern' => 'shell DOKTER LINDE b',
-        'friendly_name' => 'Shell Pieter B',
+        'generalized_pattern' => 'shell dokter linde b',
+        'friendly_name' => 'Shell Dokter B',
     ]);
 });
 
@@ -127,8 +127,8 @@ it('leaves one counterparty holding every transaction the merged aliases named',
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     // What the next import does: resolve the merged name off each description.
@@ -171,8 +171,8 @@ it('announces every row the merge repoints and the counterparty it removes', fun
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     $repointed = array_values(array_filter(
@@ -202,8 +202,8 @@ it('records on the surviving counterparty which rows it absorbed', function (): 
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     /** @var stdClass|null $survivor */
@@ -219,7 +219,7 @@ it('records on the surviving counterparty which rows it absorbed', function (): 
     // By slug. display_name is sealed and this column is not, so the name
     // here would be the sealed value in the clear, and the absorbed row it was
     // sealed on is deleted by the same fold.
-    expect(array_column($absorbed, 'slug'))->toBe(['shell-pieter-b'])
+    expect(array_column($absorbed, 'slug'))->toBe(['shell-dokter-b'])
         ->and($absorbed[0] ?? [])->not->toHaveKey('name');
 });
 
@@ -242,8 +242,8 @@ it('carries a suppression rule across instead of letting the removal null it', f
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     $survivorId = $this->db->connection()->table('counterparties')
@@ -262,8 +262,8 @@ it('renames the surviving counterparty so the next import slugs onto it', functi
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     /** @var stdClass $survivor */
@@ -271,9 +271,9 @@ it('renames the surviving counterparty so the next import slugs onto it', functi
         ->where('user_id', $this->user->id)
         ->first(['slug', 'display_name', 'merchant_name']);
 
-    expect($survivor->slug)->toBe('shell-pieter')
-        ->and($survivor->display_name)->toBe('Shell Pieter')
-        ->and($survivor->merchant_name)->toBe('Shell Pieter');
+    expect($survivor->slug)->toBe('shell-dokter')
+        ->and($survivor->display_name)->toBe('Shell Dokter')
+        ->and($survivor->merchant_name)->toBe('Shell Dokter');
 });
 
 it('leaves another reader holding the same merchant name untouched', function (): void {
@@ -284,8 +284,8 @@ it('leaves another reader holding the same merchant name untouched', function ()
     ]);
 
     $theirs = $this->db->connection()->table('counterparties')->insertGetId([
-        'user_id' => $foreigner->id, 'type' => 'merchant', 'slug' => 'shell-pieter-b',
-        'display_name' => 'Shell Pieter B', 'created_at' => '2026-01-01 00:00:00',
+        'user_id' => $foreigner->id, 'type' => 'merchant', 'slug' => 'shell-dokter-b',
+        'display_name' => 'Shell Dokter B', 'created_at' => '2026-01-01 00:00:00',
         'updated_at' => '2026-01-01 00:00:00',
     ]);
 
@@ -295,12 +295,12 @@ it('leaves another reader holding the same merchant name untouched', function ()
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     expect($this->db->connection()->table('counterparties')->where('id', $theirs)->value('display_name'))
-        ->toBe('Shell Pieter B');
+        ->toBe('Shell Dokter B');
 });
 
 // Nothing is absorbed here — only one of the two aliases had ever named a
@@ -312,8 +312,8 @@ it('follows the merged name even when there is nothing to absorb', function (): 
     app(MergeMerchantAliases::class)(
         $this->user,
         [$this->shellA->id, $this->shellB->id],
-        'Shell Pieter',
-        'shell DOKTER LINDE',
+        'Shell Dokter',
+        'shell dokter linde',
     );
 
     $slugs = $this->db->connection()->table('counterparties')
@@ -321,7 +321,7 @@ it('follows the merged name even when there is nothing to absorb', function (): 
         ->pluck('slug')
         ->all();
 
-    expect($slugs)->toBe(['shell-pieter'])
+    expect($slugs)->toBe(['shell-dokter'])
         ->and(aliasHistoryResolve($this->user, $this->accountId, 'BCK*SHELL DOKTER LINDE A *0001'))
         ->toBeGreaterThan(0);
 });

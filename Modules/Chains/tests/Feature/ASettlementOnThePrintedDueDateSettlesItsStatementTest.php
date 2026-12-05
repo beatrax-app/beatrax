@@ -21,7 +21,7 @@ use Modules\Ledger\Models\Account;
 use Modules\Ledger\Models\ImportRun;
 use Modules\Ledger\Public\Enums\TransactionType;
 
-// The one real ICS statement this repo commits states its own deadline in the
+// The issuer-shaped ICS statement this repo commits states its own deadline in the
 // issuer's words on line 57: the minimum payment is expected "voor 8 maart
 // 2026", against a period the app derives as 2026-01-15 to 2026-02-12. That is
 // 24 days, and the settlement below is posted on exactly the day the statement

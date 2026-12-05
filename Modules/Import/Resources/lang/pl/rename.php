@@ -6,7 +6,7 @@ return [
     'heading' => 'Zmień nazwę tego kontrahenta',
     'raw_label' => 'Tajemniczy kod (z wyciągu)',
     'friendly_label' => 'Czytelna nazwa',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Zapamiętaj „:raw” pod tą nazwą',
     'remember_help' => 'Przyszłe importy automatycznie dostaną tę samą nazwę.',

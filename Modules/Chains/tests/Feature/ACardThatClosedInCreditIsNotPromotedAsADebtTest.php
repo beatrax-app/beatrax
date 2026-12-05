@@ -20,7 +20,7 @@ uses(RefreshDatabase::class);
 // it, so a card paid off past zero closes in CREDIT and statement_summaries
 // stores a positive closing balance -- the reading
 // TheSummaryReadTheFigureAndDiscardedItsDirectionTest pins on a committed
-// fixture whose four columns read 93,04 Bij / 0,00 Bij / 43,71 Af / 49,33 Bij.
+// fixture whose four columns read 93,04 Bij / 0,00 Bij / 55,56 Af / 37,48 Bij.
 // Promotion took abs() of that figure and wrote the card owing the credit it
 // holds, which is the same defect one writer further downstream.
 
@@ -83,7 +83,7 @@ function creditStatementFixture(string $username, int $closingMinor): array
 }
 
 it('promotes a credit closing balance as a credit rather than as the same figure owed', function (): void {
-    $fixture = creditStatementFixture('credit-close', 4933);
+    $fixture = creditStatementFixture('credit-close', 3748);
 
     /** @var CardStatementUpserter $upserter */
     $upserter = $this->app->make(CardStatementUpserter::class);
@@ -92,15 +92,15 @@ it('promotes a credit closing balance as a credit rather than as the same figure
     /** @var CardStatement $row */
     $row = CardStatement::query()->where('user_id', $fixture['user']->id)->firstOrFail();
 
-    // abs() wrote 4933 into the open balance: a card holding EUR 49.33 stored
+    // abs() wrote 3748 into the open balance: a card holding EUR 37.48 stored
     // as one owing it, which BalanceAnchorResolver negates into a forecast
     // anchor EUR 98.66 below the position the card is actually in.
-    expect($row->total_amount_minor)->toBe(4933);
-    expect($row->open_balance_minor)->toBe(-4933);
+    expect($row->total_amount_minor)->toBe(3748);
+    expect($row->open_balance_minor)->toBe(-3748);
 });
 
 it('quotes no next settlement for a statement that owes nothing', function (): void {
-    $fixture = creditStatementFixture('credit-tile', 4933);
+    $fixture = creditStatementFixture('credit-tile', 3748);
 
     /** @var CardStatementUpserter $upserter */
     $upserter = $this->app->make(CardStatementUpserter::class);
@@ -109,7 +109,7 @@ it('quotes no next settlement for a statement that owes nothing', function (): v
     /** @var CardStatementQuery $query */
     $query = $this->app->make(CardStatementQuery::class);
 
-    // Read off the state alone this drew "EUR 49.33 due", with an overdue
+    // Read off the state alone this drew "EUR 37.48 due", with an overdue
     // banner beside it once the deadline the statement prints had passed.
     expect($query->forecastTileForUser($fixture['user']))->toBeNull();
     expect($query->nextSettlementForUser($fixture['user']))->toBeNull();
@@ -142,7 +142,7 @@ it('still promotes an ordinary statement as the amount it owes', function (): vo
 });
 
 it('repairs a statement already written owing the credit it holds', function (): void {
-    $fixture = creditStatementFixture('credit-repair', 4933);
+    $fixture = creditStatementFixture('credit-repair', 3748);
 
     /** @var DatabaseManager $db */
     $db = $this->app->make(DatabaseManager::class);
@@ -156,8 +156,8 @@ it('repairs a statement already written owing the credit it holds', function ():
         'period_start' => '2026-02-20 00:00:00',
         'period_end' => '2026-02-20 00:00:00',
         'due_date' => null,
-        'total_amount_minor' => 4933,
-        'open_balance_minor' => 4933,
+        'total_amount_minor' => 3748,
+        'open_balance_minor' => 3748,
         'currency' => 'EUR',
         'state' => 'open',
         'created_at' => '2026-03-15 00:00:00',
@@ -170,8 +170,8 @@ it('repairs a statement already written owing the credit it holds', function ():
 
     /** @var CardStatement $row */
     $row = CardStatement::query()->where('user_id', $fixture['user']->id)->firstOrFail();
-    expect($row->total_amount_minor)->toBe(4933);
-    expect($row->open_balance_minor)->toBe(-4933);
+    expect($row->total_amount_minor)->toBe(3748);
+    expect($row->open_balance_minor)->toBe(-3748);
 
     /** @var CardStatementQuery $query */
     $query = $this->app->make(CardStatementQuery::class);
@@ -179,7 +179,7 @@ it('repairs a statement already written owing the credit it holds', function ():
 });
 
 it('leaves a statement a settlement has already moved exactly as it found it', function (): void {
-    $fixture = creditStatementFixture('credit-settled', 4933);
+    $fixture = creditStatementFixture('credit-settled', 3748);
 
     /** @var DatabaseManager $db */
     $db = $this->app->make(DatabaseManager::class);
@@ -193,7 +193,7 @@ it('leaves a statement a settlement has already moved exactly as it found it', f
         'period_start' => '2026-02-20 00:00:00',
         'period_end' => '2026-02-20 00:00:00',
         'due_date' => null,
-        'total_amount_minor' => 4933,
+        'total_amount_minor' => 3748,
         'open_balance_minor' => 2000,
         'currency' => 'EUR',
         'state' => 'partially_settled',

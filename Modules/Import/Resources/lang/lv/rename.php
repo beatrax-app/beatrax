@@ -6,7 +6,7 @@ return [
     'heading' => 'Pārdēvēt šo darījuma partneri',
     'raw_label' => 'Neskaidrs kods (no jūsu konta izraksta)',
     'friendly_label' => 'Cilvēkam saprotams nosaukums',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Atcerēties ":raw" ar šo nosaukumu',
     'remember_help' => 'Turpmākie importi automātiski saņems to pašu nosaukumu.',

@@ -171,23 +171,23 @@ it('negates the amount for a DBIT row and keeps a CRDT row positive, following t
 
     // DBIT: the counterparty is the CREDITOR, matching Camt053Adapter's
     // direction rule and the CAMT.053 fixture entry for the same transaction.
-    expect($rows[0]->amountMinor)->toBe(-399);
+    expect($rows[0]->amountMinor)->toBe(-645);
     expect($rows[0]->currency)->toBe('EUR');
     expect($rows[0]->counterpartyName)->toBe('Albert Heijn');
-    expect($rows[0]->counterpartyIban)->toBe('NL67BANK0000000019');
+    expect($rows[0]->counterpartyIban)->toBe('NL55BANK0000000041');
     expect($rows[0]->sourceRef)->toBeNull();
 
     // CRDT: the counterparty is the DEBTOR.
-    expect($rows[1]->amountMinor)->toBe(1167);
-    expect($rows[1]->counterpartyName)->toBe('Coolblue 2');
-    expect($rows[1]->counterpartyIban)->toBe('NL89BANK0000000011');
+    expect($rows[1]->amountMinor)->toBe(1835);
+    expect($rows[1]->counterpartyName)->toBe('Coolblue');
+    expect($rows[1]->counterpartyIban)->toBe('NL81BANK0000000058');
 
     // Normalising through the same FingerprintComposer::normalize() the other
     // adapters meet in NormalizeStage proves no second normalizer crept in.
     expect($this->fingerprints->normalize($rows[0]->counterpartyName))
         ->toBe($this->fingerprints->normalize('Albert Heijn'));
     expect($this->fingerprints->normalize($rows[1]->counterpartyName))
-        ->toBe($this->fingerprints->normalize('Coolblue 2'));
+        ->toBe($this->fingerprints->normalize('Coolblue'));
 });
 
 it('joins and whitespace-collapses remittance_information into description', function (): void {
@@ -196,7 +196,7 @@ it('joins and whitespace-collapses remittance_information into description', fun
 
     $rows = iterator_to_array($adapter->fetch('acc-uid-123', $this->window, ebFixtureCredentials()));
 
-    expect($rows[0]->description)->toBe('Betaling voor factuur');
+    expect($rows[0]->description)->toBe('Bezorgbundel februari');
 });
 
 it('stashes transaction_id, entry_reference, status, and bank_transaction_code under rawPayload', function (): void {
@@ -256,16 +256,16 @@ it('produces fingerprint parity with the overlapping ASN CAMT.053 fixture rows',
     $albertHeijn = $rows[0];
     expect($albertHeijn->bookedAt->toDateTimeString())->toBe('2026-02-02 00:00:00');
     expect($albertHeijn->postedAt->toDateTimeString())->toBe('2026-02-02 00:00:00');
-    expect($albertHeijn->amountMinor)->toBe(-399);
+    expect($albertHeijn->amountMinor)->toBe(-645);
     expect($albertHeijn->currency)->toBe('EUR');
     expect($this->fingerprints->normalize((string) $albertHeijn->counterpartyName))->toBe('albert heijn');
 
     $coolblue = $rows[1];
     expect($coolblue->bookedAt->toDateTimeString())->toBe('2026-02-05 00:00:00');
     expect($coolblue->postedAt->toDateTimeString())->toBe('2026-02-05 00:00:00');
-    expect($coolblue->amountMinor)->toBe(1167);
+    expect($coolblue->amountMinor)->toBe(1835);
     expect($coolblue->currency)->toBe('EUR');
-    expect($this->fingerprints->normalize((string) $coolblue->counterpartyName))->toBe('coolblue 2');
+    expect($this->fingerprints->normalize((string) $coolblue->counterpartyName))->toBe('coolblue');
 
     // FingerprintComposer::compose()'s exact tuple string, so the EB fields are
     // shown to agree before CanonicalTransaction or NormalizeStage touch them.
@@ -277,7 +277,7 @@ it('produces fingerprint parity with the overlapping ASN CAMT.053 fixture rows',
     ]);
     $camtAlbertTuple = implode('|', [
         (string) $userId, (string) $accountId,
-        '2026-02-02', '2026-02-02 00:00:00', '-399', 'EUR', 'albert heijn',
+        '2026-02-02', '2026-02-02 00:00:00', '-645', 'EUR', 'albert heijn',
     ]);
     expect(hash('sha256', $albertTuple))->toBe(hash('sha256', $camtAlbertTuple));
 });

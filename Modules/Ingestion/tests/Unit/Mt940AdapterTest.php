@@ -36,7 +36,7 @@ it('registers under the mt940 key in the SourceAdapterRegistry', function (): vo
     expect($adapter->format())->toBe('mt940');
 })->group('phase-2');
 
-it('parses the anonymised MT940 fixture into SourceTransactionDto rows', function (): void {
+it('parses the sample MT940 fixture into SourceTransactionDto rows', function (): void {
     $dtos = iterator_to_array(
         $this->adapter->parse(base_path('tests/fixtures/asn-mt940-sample-1.sta'), $this->resolver),
         preserve_keys: false,

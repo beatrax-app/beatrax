@@ -52,12 +52,12 @@ it('does not leak a file:// external entity secret into any parsed field (XXE de
     <BkToCstmrStmt>
         <GrpHdr>
             <MsgId>CAMT053-XXE</MsgId>
-            <CreDtTm>2026-05-12T21:12:27.273942228+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.223456789+02:00</CreDtTm>
         </GrpHdr>
         <Stmt>
             <Id>CAMT053-XXE-0001</Id>
             <ElctrncSeqNb>1</ElctrncSeqNb>
-            <CreDtTm>2026-05-12T21:12:27.229917934+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.123456789+02:00</CreDtTm>
             <Acct>
                 <Id><IBAN>NL57ASNB0123456789</IBAN></Id>
                 <Ccy>EUR</Ccy>

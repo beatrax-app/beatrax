@@ -388,7 +388,7 @@ count a mirror — see
 `CalendarQuery`: the list was seeded from a design note that named
 "provider-code account kinds" and mixed the chain-link kinds `ics` and
 `ics_bulk_settle` in among real ones. On a bank-funds-wallet fixture the balance
-line read €2,000.00 against a net worth of €1,445.92 — the €605.93 of funding
+line read €2,000.00 against a net worth of €1,394.07 — the €605.93 of funding
 handed back to a reader whose bank had already paid it out.
 
 `CalendarPage::mount()` materializes both defaults into explicit account-id

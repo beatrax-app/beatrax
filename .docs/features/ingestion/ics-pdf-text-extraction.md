@@ -76,7 +76,7 @@ used, exactly as before.
 
 The reader does **not** use `Document::getText()`. That method separates
 runs by a kerning heuristic, and on a statement whose cells are each
-positioned with their own `Tm` it renders `21,78Af` with no space — which
+positioned with their own `Tm` it renders `17,95Af` with no space — which
 `looksLikeTransactionRow()` does not recognise as a row at all, so the
 purchase disappears silently. Instead the reader takes `Page::getDataTm()`,
 which carries every run's text matrix, and rebuilds the page the way
@@ -91,7 +91,7 @@ which carries every run's text matrix, and rebuilds the page the way
 3. Inside a line, runs are sorted by x and written at column
    `round(x / COLUMN_WIDTH_POINTS)` — but never closer than one space to
    what is already written, and never past `MAX_COLUMNS` (4,096). That
-   floor is the whole defence against the fused `21,78Af`; the column
+   floor is the whole defence against the fused `17,95Af`; the column
    figure itself only decides how wide the padding looks, because every
    column downstream is matched with `\s+`. The ceiling is what stops the
    figure being the file's: x is a number the PDF chooses, and a 602-byte
@@ -210,24 +210,24 @@ charge](../receipts/architecture.md#the-euro-column-is-the-settled-leg-on-both-s
 
 `PdfTextLayoutReader::renderRow()` never lets two text runs touch. Each run is
 placed at the column its x coordinate asks for, or one space past what is
-already written, whichever is further right — the floor that keeps `5,17` and
-`Af` from rendering as `5,17Af`, which is what smalot's own `getText()` does
+already written, whichever is further right — the floor that keeps `6,10` and
+`Af` from rendering as `6,10Af`, which is what smalot's own `getText()` does
 and what stopped a purchase being recognised as a transaction at all.
 
 The same floor cuts the other way. A report generator that kerns a thousands
-separator draws `1396.85` as two runs, and the reader then writes a space
-between them. All three cuttings are real, and the anonymised statement
+separator draws `1.396,85` as two runs, and the reader then writes a space
+between them. All three cuttings are real, and the sample statement
 rendered cell by cell produces them:
 
 | the generator draws | the reader writes |
 | --- | --- |
-| `1.` `416,50` | `1. 416,50` |
+| `1.` `396,85` | `1. 396,85` |
 | `1` `.416,50` | `1 .416,50` |
 | `1` `416,50` | `1 416,50` |
 
 A character class of digits, periods and commas stops at that space. It leaves
 the thousand behind as the last word of the description and books the rest:
-`1.197,44` on a transaction row became `197,44`, and `€ 1396.85` in the totals
+`1.163,27` on a transaction row became `163,27`, and `€ 1.396,85` in the totals
 block matched nothing at all, so the statement arrived with no opening balance,
 no closing balance and no credit limit.
 

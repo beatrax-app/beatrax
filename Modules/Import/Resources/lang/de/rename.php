@@ -6,7 +6,7 @@ return [
     'heading' => 'Diesen Zahlungspartner umbenennen',
     'raw_label' => 'Kryptischer Code (aus deinem Kontoauszug)',
     'friendly_label' => 'Verständlicher Name',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => '":raw" künftig als diesen Namen merken',
     'remember_help' => 'Künftige Importe bekommen automatisch denselben Namen.',

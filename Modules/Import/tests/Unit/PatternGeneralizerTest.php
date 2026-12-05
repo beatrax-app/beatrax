@@ -9,7 +9,7 @@ it('returns the generalized pattern for the given raw description', function (st
 
     expect($generalizer->generalize($raw))->toBe($expected);
 })->with([
-    'pin-tail at end is stripped' => ['BCK*SHELL DOKTER LINDE *0123', 'bck*shell DOKTER LINDE'],
+    'pin-tail at end is stripped' => ['BCK*SHELL DOKTER LINDE *0123', 'bck*shell dokter linde'],
     'terminal id token T-prefixed is stripped' => ['ALBERT HEIJN 1245 T07438', 'albert heijn'],
     'sepa kenmerk noise prefix dropped' => ['iDEAL Bestelling KENMERK:1234', 'ideal bestelling'],
     'sepa eref noise prefix dropped' => ['SEPA Incasso EREF:CONTRACT-2026', 'sepa incasso'],
@@ -23,6 +23,6 @@ it('returns the generalized pattern for the given raw description', function (st
 it('collapses consecutive whitespace into single spaces in the output', function (): void {
     $generalizer = new PatternGeneralizer;
 
-    expect($generalizer->generalize("BCK*SHELL    PIETER\tNIEUW *0123"))
-        ->toBe('bck*shell DOKTER LINDE');
+    expect($generalizer->generalize("BCK*SHELL    DOKTER\tLINDE *0123"))
+        ->toBe('bck*shell dokter linde');
 });

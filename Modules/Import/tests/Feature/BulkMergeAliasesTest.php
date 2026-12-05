@@ -23,20 +23,20 @@ beforeEach(function (): void {
     $this->shellA = MerchantAlias::create([
         'user_id' => $this->user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE *0001',
-        'generalized_pattern' => 'shell DOKTER LINDE a',
-        'friendly_name' => 'Shell Pieter A',
+        'generalized_pattern' => 'shell dokter linde a',
+        'friendly_name' => 'Shell Dokter A',
     ]);
     $this->shellB = MerchantAlias::create([
         'user_id' => $this->user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE *0002',
-        'generalized_pattern' => 'shell DOKTER LINDE b',
-        'friendly_name' => 'Shell Pieter B',
+        'generalized_pattern' => 'shell dokter linde b',
+        'friendly_name' => 'Shell Dokter B',
     ]);
     $this->shellC = MerchantAlias::create([
         'user_id' => $this->user->id,
         'pattern' => 'BCK*SHELL DOKTER LINDE *0003',
-        'generalized_pattern' => 'shell DOKTER LINDE c',
-        'friendly_name' => 'Shell Pieter C',
+        'generalized_pattern' => 'shell dokter linde c',
+        'friendly_name' => 'Shell Dokter C',
     ]);
 });
 
@@ -46,8 +46,8 @@ it('opens the merge dialog with the LCP prefilled and the first selected friendl
         ->set('selectedIds', [$this->shellA->id, $this->shellB->id, $this->shellC->id])
         ->call('openMergeModal')
         ->assertSet('showMergeModal', true)
-        ->assertSet('mergeGeneralizedPattern', 'shell DOKTER LINDE')
-        ->assertSet('mergeFriendlyName', 'Shell Pieter A');
+        ->assertSet('mergeGeneralizedPattern', 'shell dokter linde')
+        ->assertSet('mergeFriendlyName', 'Shell Dokter A');
 });
 
 it('confirms the merge and preserves merged_from provenance with 2 absorbed entries', function (): void {
@@ -55,8 +55,8 @@ it('confirms the merge and preserves merged_from provenance with 2 absorbed entr
         ->test(AliasesSettingsPage::class)
         ->set('selectedIds', [$this->shellA->id, $this->shellB->id, $this->shellC->id])
         ->call('openMergeModal')
-        ->set('mergeFriendlyName', 'Shell Pieter')
-        ->set('mergeGeneralizedPattern', 'shell DOKTER LINDE')
+        ->set('mergeFriendlyName', 'Shell Dokter')
+        ->set('mergeGeneralizedPattern', 'shell dokter linde')
         ->call('confirmMerge')
         ->assertSet('showMergeModal', false)
         ->assertSet('flashMessage', 'Aliases merged.');
@@ -68,8 +68,8 @@ it('confirms the merge and preserves merged_from provenance with 2 absorbed entr
 
     /** @var stdClass $survivor */
     $survivor = $remaining->first();
-    expect($survivor->friendly_name)->toBe('Shell Pieter');
-    expect($survivor->generalized_pattern)->toBe('shell DOKTER LINDE');
+    expect($survivor->friendly_name)->toBe('Shell Dokter');
+    expect($survivor->generalized_pattern)->toBe('shell dokter linde');
 
     $mergedFrom = is_string($survivor->merged_from) ? json_decode($survivor->merged_from, true) : [];
     expect($mergedFrom)->toHaveCount(2);

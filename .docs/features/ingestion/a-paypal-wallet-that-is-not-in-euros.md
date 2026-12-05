@@ -14,13 +14,13 @@ if ($childCurrency === Currency::Eur->value && $nativeCurrency !== Currency::Eur
 Read plainly, that says *the euro side is the balance side*. For a wallet whose
 balance is in pounds neither branch fires, and the settled leg is never filled
 in. Measured on `paypal-gbp-wallet.csv` against the euro control
-`paypal-sample-1.csv`, both carrying the same $10.46 Cloudflare purchase:
+`paypal-sample-1.csv`, both carrying the same $11.35 Domeinhuis purchase:
 
 | | native | settled | statement closes at |
 |---|---|---|---|
-| euro wallet | `-1046 USD` | `-927 EUR` | `0 EUR` |
-| pounds wallet, before | `-1046 USD` | `null` | nothing |
-| pounds wallet, after | `-1046 USD` | `-805 GBP` | `0 GBP` |
+| euro wallet | `-1135 USD` | `-1006 EUR` | `0 EUR` |
+| pounds wallet, before | `-1135 USD` | `null` | nothing |
+| pounds wallet, after | `-1135 USD` | `-873 GBP` | `0 GBP` |
 
 ## What the missing leg cost, which is more than the leg
 
@@ -33,7 +33,7 @@ together:
   published at all** and `/reconcile` — which filters on a non-null
   `closing_balance_minor` — offered the wallet no target.
 - The funding leg that paid for the purchase still landed in pounds, so the
-  wallet's own total came out `+805` where the truth is `0`: a wallet that
+  wallet's own total came out `+873` where the truth is `0`: a wallet that
   starts and ends empty appeared to have gained the price of the thing it
   bought.
 - `ImportPipeline::seenAgain()` denominates a new account by the one currency
@@ -49,9 +49,9 @@ together:
 denominations, and both rows are in the export:
 
 ```
-Parent:  O-…034 USD  -10.46  "Vooraf goedgekeurde betaling …"   Cloudflare Inc
-Child 1: O-…035 GBP   -8.05  "Algemene valutaomrekening"        the balance leg
-Child 2: O-…097 USD  +10.46  "Algemene valutaomrekening"        the parent restated
+Parent:  O-…034 USD  -11.35  "Vooraf goedgekeurde betaling …"   Domeinhuis Inc
+Child 1: O-…035 GBP   -8.73  "Algemene valutaomrekening"        the balance leg
+Child 2: O-…097 USD  +11.35  "Algemene valutaomrekening"        the parent restated
 ```
 
 The leg carrying the parent's own currency is the parent restated. That marks

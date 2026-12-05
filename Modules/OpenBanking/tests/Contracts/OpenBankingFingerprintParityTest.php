@@ -79,7 +79,7 @@ it('an EB fetch overlapping a prior CAMT.053 import commits ZERO net-new rows fo
         $statusesByCounterparty[(string) $row->counterpartyName] = $row->status;
     }
     expect($statusesByCounterparty['Albert Heijn'] ?? null)->toBe(PreviewRowStatus::Duplicate);
-    expect($statusesByCounterparty['Coolblue 2'] ?? null)->toBe(PreviewRowStatus::Duplicate);
+    expect($statusesByCounterparty['Coolblue'] ?? null)->toBe(PreviewRowStatus::Duplicate);
     expect($statusesByCounterparty['Netflix'] ?? null)->toBe(PreviewRowStatus::NewRow);
 
     $ebResult = ($confirmer)($preview->importRunId, $user);
@@ -106,7 +106,7 @@ it('an EB fetch overlapping a prior CAMT.053 import commits ZERO net-new rows fo
     expect(
         Transaction::query()
             ->where('source_format', 'enable-banking')
-            ->where('counterparty_name', 'Coolblue 2')
+            ->where('counterparty_name', 'Coolblue')
             ->count()
     )->toBe(0);
 });

@@ -45,10 +45,9 @@ Practical recipes for exercising the `Categorization` module in isolation.
     (`ApplyEnrichmentsConflictTest`).
   - The CRUD UI flows (`RulesPageTest`, `RuleFormModalTest`,
     `TriagePageTest`, `CategorizationProvenancePanelTest`).
-  - The seeded-rule-set ≥40% gate against a sampled real-world
-    distribution
+  - The seeded-rule-set ≥40% gate against an invented household mix
     (`SeedRulesEndToEndCategorizationTest`, fixture in
-    `tests/Fixtures/seed-rules-live-distribution.php`).
+    `tests/Fixtures/seed-rules-household-mix.php`).
   - The cross-module link from triage to counterparties
     (`TriageCounterpartyLinkTest`).
 - **Setup:** every test uses `RefreshDatabase`. Tests that need a
@@ -94,9 +93,9 @@ composer test
 
 ## Common debugging recipes
 
-- **The seeded-rule-set gate dropped below 40%** — the live-distribution
-  fixture (`tests/Fixtures/seed-rules-live-distribution.php`) is a
-  sampled snapshot. If the gate fails, the typical cause is either a
+- **The seeded-rule-set gate dropped below 40%** — the household-mix
+  fixture (`tests/Fixtures/seed-rules-household-mix.php`) is an
+  invented household. If the gate fails, the typical cause is either a
   newly-renamed merchant (e.g. a brand changed its display string) or
   a regression in the seed list. Read the failing assertion's diff
   to see which rows landed uncategorised, then either add a fixture
@@ -183,8 +182,8 @@ and the assertion — see
   mounts a second surface for it.
   (`tests/Feature/CategorizationProvenancePanelTest.php`)
 - **The seeded rule corpus targets universal merchants only — no
-  personal identifiers.** A live-distribution sampled fixture
-  (`tests/Fixtures/seed-rules-live-distribution.php`) drives an
+  personal identifiers.** An invented household fixture
+  (`tests/Fixtures/seed-rules-household-mix.php`) drives an
   end-to-end auto-categorisation gate that the seed must clear ≥40%
   on representative data.
   (`tests/Feature/SeedRulesEndToEndCategorizationTest.php`)

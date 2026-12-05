@@ -37,7 +37,7 @@ function paypalRow(array $overrides): array
         'Saldo' => '-8,10',
         'Transactiereferentie' => '',
         'Van e-mailadres' => 'kaarthouder@example.test',
-        'Naam' => 'Google Cloud EMEA Limited',
+        'Naam' => 'Wolkdienst EMEA Limited',
         'Naam bank' => '',
         'Bankrekening' => '',
         'Verzendkosten' => '0,00',
@@ -77,17 +77,17 @@ it('folds a 4-row USD currency-conversion chain into ONE DTO with the dual-amoun
     $parent = paypalRow([
         'Omschrijving' => 'Vooraf goedgekeurde betaling – rekening betaald door gebruiker',
         'Valuta' => 'USD',
-        'Bruto ' => '-10,46',
-        'Netto' => '-10,46',
+        'Bruto ' => '-11,35',
+        'Netto' => '-11,35',
         'Transactiereferentie' => 'O-00000000000000034',
-        'Naam' => 'Cloudflare Inc',
+        'Naam' => 'Domeinhuis Inc',
         'Reference Txn ID' => 'O-00000000000000096',   // orphan — parent treated as standalone
     ]);
     $funding = paypalRow([
         'Omschrijving' => 'Bankstorting naar PP-rekening',
         'Valuta' => 'EUR',
-        'Bruto ' => '9,27',
-        'Netto' => '9,27',
+        'Bruto ' => '10,06',
+        'Netto' => '10,06',
         'Transactiereferentie' => 'O-00000000000000033',
         'Naam' => '',
         'Reference Txn ID' => 'O-00000000000000034',
@@ -95,8 +95,8 @@ it('folds a 4-row USD currency-conversion chain into ONE DTO with the dual-amoun
     $fxEur = paypalRow([
         'Omschrijving' => 'Algemene valutaomrekening',
         'Valuta' => 'EUR',
-        'Bruto ' => '-9,27',
-        'Netto' => '-9,27',
+        'Bruto ' => '-10,06',
+        'Netto' => '-10,06',
         'Transactiereferentie' => 'O-00000000000000035',
         'Naam' => '',
         'Reference Txn ID' => 'O-00000000000000034',
@@ -104,8 +104,8 @@ it('folds a 4-row USD currency-conversion chain into ONE DTO with the dual-amoun
     $fxUsd = paypalRow([
         'Omschrijving' => 'Algemene valutaomrekening',
         'Valuta' => 'USD',
-        'Bruto ' => '10,46',
-        'Netto' => '10,46',
+        'Bruto ' => '11,35',
+        'Netto' => '11,35',
         'Transactiereferentie' => 'O-00000000000000097',
         'Naam' => '',
         'Reference Txn ID' => 'O-00000000000000034',
@@ -124,13 +124,13 @@ it('folds a 4-row USD currency-conversion chain into ONE DTO with the dual-amoun
 
     $dto = collect($dtos)->firstOrFail(fn (SourceTransactionDto $d): bool => $d->sourceRef === 'O-00000000000000034');
     expect($dto->currency)->toBe('USD');
-    expect($dto->amountMinor)->toBe(-1046);
+    expect($dto->amountMinor)->toBe(-1135);
     expect($dto->settledCurrency)->toBe('EUR');
-    expect($dto->settledAmountMinor)->toBe(-927);
-    expect($dto->counterpartyName)->toBe('Cloudflare Inc');
+    expect($dto->settledAmountMinor)->toBe(-1006);
+    expect($dto->counterpartyName)->toBe('Domeinhuis Inc');
 
     $fundingDto = collect($dtos)->firstOrFail(fn (SourceTransactionDto $d): bool => $d->sourceRef === 'O-00000000000000033');
-    expect($fundingDto->amountMinor)->toBe(927);
+    expect($fundingDto->amountMinor)->toBe(1006);
     expect($fundingDto->currency)->toBe('EUR');
 })->group('phase-4');
 
@@ -144,7 +144,7 @@ it('gives the settled leg the parent payment direction when PayPal booked that l
         'Bruto ' => '-22,50',
         'Netto' => '-22,50',
         'Transactiereferentie' => 'O-PHASE5-0000000000000010',
-        'Naam' => 'Cloudflare Inc',
+        'Naam' => 'Domeinhuis Inc',
         'Reference Txn ID' => 'O-PHASE5-0000000000000011',
     ]);
     $fxEur = paypalRow([
@@ -184,7 +184,7 @@ it('gives the promoted foreign leg the parent direction when the parent is the e
         'Bruto ' => '-20,80',
         'Netto' => '-20,80',
         'Transactiereferentie' => 'O-PHASE5-0000000000000020',
-        'Naam' => 'Cloudflare Inc',
+        'Naam' => 'Domeinhuis Inc',
         'Reference Txn ID' => '',
     ]);
     $fxUsd = paypalRow([
@@ -373,15 +373,15 @@ it('refuses a payment row whose export carries no gross-amount column at all', f
 it('refuses a conversion leg whose row carries no gross-amount column', function (): void {
     $parent = paypalRow([
         'Valuta' => 'USD',
-        'Bruto ' => '-10,46',
-        'Netto' => '-10,46',
+        'Bruto ' => '-11,35',
+        'Netto' => '-11,35',
         'Transactiereferentie' => 'O-00000000000000034',
         'Reference Txn ID' => '',
     ]);
     $childFx = paypalRow([
         'Omschrijving' => 'Algemene valutaomrekening',
         'Valuta' => 'EUR',
-        'Netto' => '-9,27',
+        'Netto' => '-10,06',
         'Transactiereferentie' => 'O-00000000000000035',
         'Reference Txn ID' => 'O-00000000000000034',
     ]);
@@ -398,17 +398,17 @@ it('drops a malformed FX child but still emits the parent DTO without the FX pai
     $parent = paypalRow([
         'Omschrijving' => 'Vooraf goedgekeurde betaling – rekening betaald door gebruiker',
         'Valuta' => 'USD',
-        'Bruto ' => '-10,46',
-        'Netto' => '-10,46',
+        'Bruto ' => '-11,35',
+        'Netto' => '-11,35',
         'Transactiereferentie' => 'O-00000000000000034',
-        'Naam' => 'Cloudflare Inc',
+        'Naam' => 'Domeinhuis Inc',
         'Reference Txn ID' => '',
     ]);
     $badChildFx = paypalRow([
         'Omschrijving' => 'Algemene valutaomrekening',
         'Valuta' => 'EUR',
         'Bruto ' => '1,234.56',  // US-locale period decimal — rejected by the NL parser
-        'Netto' => '-9,27',
+        'Netto' => '-10,06',
         'Transactiereferentie' => 'O-00000000000000035',
         'Naam' => '',
         'Reference Txn ID' => 'O-00000000000000034',
@@ -419,13 +419,13 @@ it('drops a malformed FX child but still emits the parent DTO without the FX pai
     expect($dtos)->toHaveCount(1);
     $dto = $dtos[0];
     expect($dto->currency)->toBe('USD');
-    expect($dto->amountMinor)->toBe(-1046);
+    expect($dto->amountMinor)->toBe(-1135);
     expect($dto->settledAmountMinor)->toBeNull();
     expect($dto->settledCurrency)->toBeNull();
     expect($this->rollup->unreadableRowIndexes())->toBe([1]);
 })->group('phase-4');
 
-it('produces 82 logical-payment groups when given the full redacted fixture rows', function (): void {
+it('produces 82 logical-payment groups when given the full sample fixture rows', function (): void {
     // 86 rows collapse to 82: 41 purchase parents and the 41 funding legs that
     // settled them, each its own movement. Only the 4 FX legs fold away.
     $fixture = base_path('Modules/Ingestion/tests/fixtures/paypal/paypal-sample-1.csv');
@@ -470,9 +470,9 @@ it('settles each payment against the balance its own conversion pair names', fun
     $pair = function (string $balance, string $balanceGross, string $parentId, string $legId): array {
         return [
             paypalRow([
-                'Valuta' => 'USD', 'Bruto ' => '-10,46', 'Netto' => '-10,46',
-                'Transactiereferentie' => $parentId, 'Naam' => 'Cloudflare Inc',
-                'Reference Txn ID' => 'B-00000000000000001',
+                'Valuta' => 'USD', 'Bruto ' => '-11,35', 'Netto' => '-11,35',
+                'Transactiereferentie' => $parentId, 'Naam' => 'Domeinhuis Inc',
+                'Reference Txn ID' => 'B-0000000000000000',
             ]),
             paypalRow([
                 'Omschrijving' => 'Algemene valutaomrekening',
@@ -482,7 +482,7 @@ it('settles each payment against the balance its own conversion pair names', fun
             ]),
             paypalRow([
                 'Omschrijving' => 'Algemene valutaomrekening',
-                'Valuta' => 'USD', 'Bruto ' => '10,46', 'Netto' => '10,46',
+                'Valuta' => 'USD', 'Bruto ' => '11,35', 'Netto' => '11,35',
                 'Transactiereferentie' => $legId.'B', 'Naam' => '',
                 'Reference Txn ID' => $parentId,
             ]),
@@ -490,17 +490,17 @@ it('settles each payment against the balance its own conversion pair names', fun
     };
 
     $dtos = $this->rollup->rollup([
-        ...$pair('GBP', '-8,05', 'O-00000000000000034', 'O-0000000000000003'),
-        ...$pair('EUR', '-9,27', 'O-00000000000000044', 'O-0000000000000004'),
+        ...$pair('GBP', '-8,73', 'O-00000000000000034', 'O-0000000000000003'),
+        ...$pair('EUR', '-10,06', 'O-00000000000000044', 'O-0000000000000004'),
     ], 'nl');
 
     $pounds = collect($dtos)->firstOrFail(fn (SourceTransactionDto $d): bool => $d->sourceRef === 'O-00000000000000034');
     $euros = collect($dtos)->firstOrFail(fn (SourceTransactionDto $d): bool => $d->sourceRef === 'O-00000000000000044');
 
     expect($pounds->settledCurrency)->toBe('GBP')
-        ->and($pounds->settledAmountMinor)->toBe(-805)
+        ->and($pounds->settledAmountMinor)->toBe(-873)
         ->and($euros->settledCurrency)->toBe('EUR')
-        ->and($euros->settledAmountMinor)->toBe(-927);
+        ->and($euros->settledAmountMinor)->toBe(-1006);
 })->group('phase-4');
 
 // A statement cut at a month boundary keeps one half of a conversion pair, and
@@ -508,19 +508,19 @@ it('settles each payment against the balance its own conversion pair names', fun
 it('lends the balance the rest of the file names to a conversion pair cut in half', function (): void {
     $whole = [
         paypalRow([
-            'Valuta' => 'USD', 'Bruto ' => '-10,46', 'Netto' => '-10,46',
-            'Transactiereferentie' => 'O-00000000000000034', 'Naam' => 'Cloudflare Inc',
-            'Reference Txn ID' => 'B-00000000000000001',
+            'Valuta' => 'USD', 'Bruto ' => '-11,35', 'Netto' => '-11,35',
+            'Transactiereferentie' => 'O-00000000000000034', 'Naam' => 'Domeinhuis Inc',
+            'Reference Txn ID' => 'B-0000000000000000',
         ]),
         paypalRow([
             'Omschrijving' => 'Algemene valutaomrekening',
-            'Valuta' => 'GBP', 'Bruto ' => '-8,05', 'Netto' => '-8,05',
+            'Valuta' => 'GBP', 'Bruto ' => '-8,73', 'Netto' => '-8,73',
             'Transactiereferentie' => 'O-00000000000000035', 'Naam' => '',
             'Reference Txn ID' => 'O-00000000000000034',
         ]),
         paypalRow([
             'Omschrijving' => 'Algemene valutaomrekening',
-            'Valuta' => 'USD', 'Bruto ' => '10,46', 'Netto' => '10,46',
+            'Valuta' => 'USD', 'Bruto ' => '11,35', 'Netto' => '11,35',
             'Transactiereferentie' => 'O-00000000000000097', 'Naam' => '',
             'Reference Txn ID' => 'O-00000000000000034',
         ]),
@@ -528,7 +528,7 @@ it('lends the balance the rest of the file names to a conversion pair cut in hal
     $halved = [
         paypalRow([
             'Valuta' => 'USD', 'Bruto ' => '-22,50', 'Netto' => '-22,50',
-            'Transactiereferentie' => 'O-00000000000000044', 'Naam' => 'Cloudflare Inc',
+            'Transactiereferentie' => 'O-00000000000000044', 'Naam' => 'Domeinhuis Inc',
             'Reference Txn ID' => 'B-00000000000000001',
         ]),
         paypalRow([

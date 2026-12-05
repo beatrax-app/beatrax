@@ -20,7 +20,7 @@ Column order: Type · Date · Counterparty · Funding source · Category · Amou
   to the type token. Sits as its own column so you can vertical-scan
   payment shape across all rows.
 - **Counterparty column** — Plain name. For rows where the import
-  pipeline only had a description fallback (e.g. `BCK*SHELL PIETER
+  pipeline only had a description fallback (e.g. `BCK*SHELL DOKTER
   NIEUW`, `CCV*KIOSK 7438`), the italic-muted text becomes the
   click-target itself. Click → rename popover with a "Remember for
   future imports" checkbox that seeds a learning rule.

@@ -100,7 +100,7 @@ it('falls back to prior-generation anchors (kaart **** 1234, Merchant:, Autorisa
     expect($outcome->kind)->toBe(MatchOutcomeKind::Parsed);
     expect($outcome->parsed)->not->toBeNull();
     $dto = $outcome->parsed;
-    expect($dto?->merchantName)->toBe('GELDMAAT MOLENHOEKWEG 239');
+    expect($dto?->merchantName)->toBe('GELDMAAT MOLENHOEKWEG 171');
     expect($dto?->amountMinor)->toBe(-5000);
     expect($dto?->currency)->toBe('EUR');
     expect($dto?->referenceId)->toBe('A9B8C7');

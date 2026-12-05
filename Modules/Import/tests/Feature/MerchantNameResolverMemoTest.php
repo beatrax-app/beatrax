@@ -75,7 +75,7 @@ function memoSeedRealisticAliases(int $userId): array
     $aliases = [
         ['ALBERT HEIJN 1042 AMSTERDAM', 'albert heijn', 'Albert Heijn'],
         ['ALBERT 8891', 'albert', 'Albert'],
-        ['SHELL DOKTER LINDE *0123', 'shell DOKTER LINDE', 'Shell Pieter'],
+        ['SHELL DOKTER LINDE *0123', 'shell dokter linde', 'Shell Dokter'],
         ['SHELL 4411', 'shell', 'Shell'],
         ['NETFLIX.COM', 'netflix', 'Netflix'],
         ['SPOTIFYAB', 'spotify', 'Spotify'],
@@ -128,7 +128,7 @@ it('never answers one reader out of another reader\'s memoised aliases', functio
     $first = memoUser('memo-first-reader');
     $second = memoUser('memo-second-reader');
 
-    memoAlias($first->id, 'SHELL DOKTER LINDE *0001', 'shell DOKTER LINDE', 'First Reader Shell');
+    memoAlias($first->id, 'SHELL DOKTER LINDE *0001', 'shell dokter linde', 'First Reader Shell');
     memoAlias($second->id, 'ALBERT HEIJN 1042', 'albert heijn', 'Second Reader Albert');
 
     $resolver = app(MerchantNameResolver::class);

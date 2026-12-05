@@ -24,7 +24,7 @@ beforeEach(function (): void {
     $this->legacyPath = tempnam(sys_get_temp_dir(), 'mt940-latin1-').'.sta';
     file_put_contents(
         $this->legacyPath,
-        str_replace('?32Albert Heijn 4', "?32Caf\xE9 Bakker", $utf8),
+        str_replace('?32J. de Vries', "?32Caf\xE9 Bakker", $utf8),
     );
 });
 

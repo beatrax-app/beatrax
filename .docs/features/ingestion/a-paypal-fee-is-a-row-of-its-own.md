@@ -75,7 +75,7 @@ So they share what identifies that line:
   one from a receipt, which would otherwise break the link above.
 - **the counterparty, the day and the description** — the fee row carries the
   payment's counterparty and day, and its description is the fee column's own
-  header followed by that counterparty: `Kosten / Google Cloud EMEA Limited`.
+  header followed by that counterparty: `Kosten / Wolkdienst EMEA Limited`.
 
 The fee row's `sourceRowIndex` is the payment's plus one. Both are built before
 either is kept, so a fee cell that will not parse drops the payment with it

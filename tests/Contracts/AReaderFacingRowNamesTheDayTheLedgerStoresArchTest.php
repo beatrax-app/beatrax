@@ -14,7 +14,7 @@ use Tests\Contracts\Support\BackendSourceFiles;
 // Six surfaces printed `booked_at` and were converted one at a time. The
 // seventh was the import preview, which dated 36 of the 38 rows of the shipped
 // ICS statement a day the commit does not write, and one of them a month:
-// "Prime Video" previewed 01/02/2026 and landed on 2026-01-31. Three of the six
+// "Movie Vault" previewed 01/02/2026 and landed on 2026-01-31. Three of the six
 // converted files carried a comment explaining the rule the preview broke.
 // This is that comment, once, with a walk under it.
 // @link ../../.docs/conventions/invariants-from-shipped-failures.md#a-list-sorted-by-a-column-it-does-not-show

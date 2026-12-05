@@ -6,8 +6,8 @@ namespace Modules\OpenBanking\Tests\Support;
 
 use RuntimeException;
 
-// Two rows in enable-banking-transactions.json (Albert Heijn -3.99 EUR on
-// 2026-02-02, Coolblue 2 +11.67 EUR on 2026-02-05) exist verbatim in the ASN
+// Two rows in enable-banking-transactions.json (Albert Heijn -6.45 EUR on
+// 2026-02-02, Coolblue +18.35 EUR on 2026-02-05) exist verbatim in the ASN
 // CAMT.053 fixture, one DBIT and one CRDT, so both adapters must hash them alike.
 final class EnableBankingFixtures
 {
@@ -44,7 +44,7 @@ final class EnableBankingFixtures
     }
 
     // The same two real-world entries as the overlapping EB rows
-    // (entry_reference 20260202-3255644 / 20260205-2850362).
+    // (entry_reference 20260202-3255644 / 20260205-1523681).
     public static function overlappingCamt053FixturePath(): string
     {
         return base_path('tests/fixtures/asn-camt053-sample-1.xml');

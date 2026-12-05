@@ -131,20 +131,20 @@ it('yields native + settled pair for a foreign-currency row', function (): void 
     /** @var list<SourceTransactionDto> $dtos */
     $dtos = iterator_to_array($this->adapter->parse($this->tinyPdf, $this->resolver), false);
 
-    $augment = null;
+    $pixelForge = null;
     foreach ($dtos as $dto) {
-        if ($dto->counterpartyName !== null && str_contains($dto->counterpartyName, 'AUGMENT CODE')) {
-            $augment = $dto;
+        if ($dto->counterpartyName !== null && str_contains($dto->counterpartyName, 'PIXEL FORGE')) {
+            $pixelForge = $dto;
             break;
         }
     }
 
-    expect($augment)->not->toBeNull();
-    /** @var SourceTransactionDto $augment */
-    expect($augment->currency)->toBe('USD');
-    expect($augment->amountMinor)->toBe(-5000);
-    expect($augment->settledAmountMinor)->toBe(-4371);
-    expect($augment->settledCurrency)->toBe('EUR');
+    expect($pixelForge)->not->toBeNull();
+    /** @var SourceTransactionDto $pixelForge */
+    expect($pixelForge->currency)->toBe('USD');
+    expect($pixelForge->amountMinor)->toBe(-6400);
+    expect($pixelForge->settledAmountMinor)->toBe(-5556);
+    expect($pixelForge->settledCurrency)->toBe('EUR');
 })->group('phase-3');
 
 it('yields settledAmountMinor = null for an EUR-native row', function (): void {
@@ -201,7 +201,7 @@ it('parses the six empirical summary amounts column-by-column from the four-toke
     /** @var StatementSummaryData $metadata */
     // Both balances are signed negative because both are marked `Af`, which is
     // owed to ICS. The numbers come off page 1's four-column header, which
-    // reads `€ 512.38 Af  € 512.38 Bij  € 1396.85 Af  € 1396.85 Af` — every
+    // reads `€ 512,38 Af  € 512,38 Bij  € 1.396,85 Af  € 1.396,85 Af` — every
     // column of it in the direction the fixed per-column sign assumed.
     expect($metadata->openingBalanceMinor)->toBe(-51238);
     expect($metadata->closingBalanceMinor)->toBe(-139685);
@@ -210,12 +210,12 @@ it('parses the six empirical summary amounts column-by-column from the four-toke
     $extras = $metadata->extras;
     expect($extras['totalReceivedMinor'])->toBe(51238);
     expect($extras['totalChargesMinor'])->toBe(-139685);
-    expect($extras['creditLimitMinor'])->toBe(250000);
+    expect($extras['creditLimitMinor'])->toBe(300000);
     expect($extras['minimumDueMinor'])->toBe(139685);
 })->group('phase-3');
 
 // Line 57 of the committed statement: "Het minimaal te betalen bedrag ad
-// EUR 1396.85 verwachten wij voor 8 maart 2026". The app used to date this
+// EUR 1.396,85 verwachten wij voor 8 maart 2026". The app used to date this
 // statement 2026-02-17 -- period_end plus a constant grace -- nineteen days
 // before the day the issuer asked for.
 /**

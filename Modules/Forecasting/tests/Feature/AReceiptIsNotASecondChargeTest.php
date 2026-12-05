@@ -117,7 +117,7 @@ it('subtracts one Play purchase once when the card statement carries it too', fu
     $cardId = rscAccount($this->db, $userId, 'RSC ICS Card', AccountKind::IcsCard->value, 0);
     $playId = rscAccount($this->db, $userId, 'RSC Google Play', AccountKind::GooglePlay->value, 0);
 
-    rscRow($this->db, $userId, $cardId, -RSC_CHARGE_MINOR, 'GOOGLE*WORKSPACE SAMEN');
+    rscRow($this->db, $userId, $cardId, -RSC_CHARGE_MINOR, 'GOOGLE*WORKSPACE KLANT');
     rscRow($this->db, $userId, $playId, -RSC_CHARGE_MINOR, 'Google Workspace');
 
     $netWorth = app(NetWorthQuery::class)->forUser($this->user);
@@ -152,7 +152,7 @@ it('opens the all-accounts curve on the figure the dashboard rolls up', function
     $cardId = rscAccount($this->db, $userId, 'RSC ICS Card', AccountKind::IcsCard->value, 0);
     $playId = rscAccount($this->db, $userId, 'RSC Google Play', AccountKind::GooglePlay->value, 0);
 
-    rscRow($this->db, $userId, $cardId, -RSC_CHARGE_MINOR, 'GOOGLE*WORKSPACE SAMEN');
+    rscRow($this->db, $userId, $cardId, -RSC_CHARGE_MINOR, 'GOOGLE*WORKSPACE KLANT');
     rscRow($this->db, $userId, $playId, -RSC_CHARGE_MINOR, 'Google Workspace');
 
     app(ProjectionPipeline::class)->project($this->user, null, RSC_HORIZON_DAYS);

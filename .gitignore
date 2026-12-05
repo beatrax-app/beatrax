@@ -70,10 +70,7 @@ yarn-error.log
 /storage/imports
 
 # Raw ICS Cards PDF statements + raw PayPal Activity Download CSVs — never
-# commit financial data. The extracted-and-redacted .txt fixture under
-# Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt and the redacted
-# PayPal CSV under Modules/Ingestion/tests/fixtures/paypal/paypal-sample-1.csv
-# ARE committed; the raw .pdf / .csv lives here on the user's machine only.
+# commit financial data, redacted or not. The committed fixtures are invented.
 #
 # Under storage/app/ rather than at the repository root, because both shells
 # already exclude storage/app from a build and .gitignore does not bound one.

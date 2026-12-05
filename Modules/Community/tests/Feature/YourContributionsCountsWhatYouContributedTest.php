@@ -30,20 +30,20 @@ beforeEach(function (): void {
 
 it('records the reader\'s own suggestion without joining the shared list', function (): void {
     Livewire::test(SuggestMappingModal::class)
-        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
-        ->set('name', 'Shell Pieter')
+        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
+        ->set('name', 'Shell Dokter')
         ->call('submit')
         ->assertDispatched('modal-close');
 
     $mine = DB::table('community_merchant_mappings')->where('user_id', $this->user->id)->get();
 
     expect($mine)->toHaveCount(1)
-        ->and($mine[0]->pattern)->toBe('SHELL*PIETER*')
-        ->and($mine[0]->name)->toBe('Shell Pieter');
+        ->and($mine[0]->pattern)->toBe('SHELL*DOKTER*')
+        ->and($mine[0]->name)->toBe('Shell Dokter');
 
     // The shared list is what every resolver reads, and it is not the reader's
     // to write: a suggestion is a pull request until somebody merges it.
-    expect(DB::table('community_merchant_mappings')->whereNull('user_id')->where('pattern', 'SHELL*PIETER*')->count())
+    expect(DB::table('community_merchant_mappings')->whereNull('user_id')->where('pattern', 'SHELL*DOKTER*')->count())
         ->toBe(0);
 });
 
@@ -52,8 +52,8 @@ it('counts what the reader contributed rather than printing a fixed zero', funct
     expect($page->viewData('stats')['contributorCount'])->toBe(0);
 
     Livewire::test(SuggestMappingModal::class)
-        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
-        ->set('name', 'Shell Pieter')
+        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
+        ->set('name', 'Shell Dokter')
         ->call('submit');
 
     Livewire::test(SuggestMappingModal::class)
@@ -65,14 +65,14 @@ it('counts what the reader contributed rather than printing a fixed zero', funct
 });
 
 it('does not count the same pattern twice when it is suggested again', function (): void {
-    foreach (['Shell Pieter', 'Shell Pieter BV'] as $name) {
+    foreach (['Shell Dokter', 'Shell Dokter BV'] as $name) {
         Livewire::test(SuggestMappingModal::class)
-            ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
+            ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
             ->set('name', $name)
             ->call('submit');
     }
 
     expect(Livewire::test(MysteryMerchantsPage::class)->viewData('stats')['contributorCount'])->toBe(1)
         ->and(DB::table('community_merchant_mappings')->where('user_id', $this->user->id)->value('name'))
-        ->toBe('Shell Pieter BV');
+        ->toBe('Shell Dokter BV');
 });

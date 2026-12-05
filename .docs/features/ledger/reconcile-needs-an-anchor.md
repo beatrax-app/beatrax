@@ -38,7 +38,7 @@ written that figure to `statement_summaries.opening_balance_minor`.
 The result on the ICS regression fixture:
 
 ```text
-statement target (closing) : −€1396.85
+statement target (closing) : −€1,396.85
 cleared rows               : −€884.47
 difference                 : −€512.38
 ```

@@ -6,7 +6,7 @@ return [
     'heading' => 'Μετονομασία αυτού του αντισυμβαλλόμενου',
     'raw_label' => 'Μυστηριώδης κωδικός (από την κατάσταση κινήσεών σου)',
     'friendly_label' => 'Φιλικό όνομα',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Να θυμάσαι το «:raw» με αυτό το όνομα',
     'remember_help' => 'Οι μελλοντικές εισαγωγές παίρνουν αυτόματα το ίδιο όνομα.',

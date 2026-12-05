@@ -6,7 +6,7 @@ return [
     'heading' => 'Pervadinti šią kitą šalį',
     'raw_label' => 'Paslaptingas kodas (iš tavo išrašo)',
     'friendly_label' => 'Žmogui suprantamas pavadinimas',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Įsiminti „:raw“ kaip šį pavadinimą',
     'remember_help' => 'Būsimi importai automatiškai gaus tą patį pavadinimą.',

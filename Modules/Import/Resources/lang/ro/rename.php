@@ -6,7 +6,7 @@ return [
     'heading' => 'Redenumește această contraparte',
     'raw_label' => 'Cod misterios (din extrasul tău)',
     'friendly_label' => 'Nume ușor de înțeles',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Reține „:raw” sub acest nume',
     'remember_help' => 'Importurile viitoare primesc automat același nume.',

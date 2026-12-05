@@ -6,7 +6,7 @@ return [
     'heading' => 'Rename this counterparty',
     'raw_label' => 'Mystery code (from your statement)',
     'friendly_label' => 'Human-friendly name',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Remember ":raw" as this name',
     'remember_help' => 'Future imports get the same name automatically.',

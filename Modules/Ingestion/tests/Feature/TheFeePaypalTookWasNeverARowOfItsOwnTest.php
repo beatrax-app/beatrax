@@ -134,7 +134,7 @@ it('names the PayPal transaction both of its rows came out of', function (): voi
     expect($rows)->toHaveCount(2);
     expect($rows[1]->sourceRef)->toBe($rows[0]->sourceRef);
     expect($rows[1]->rawPayload['fee_of'])->toBe('O-00000000000000102');
-    expect($rows[1]->description)->toBe('Kosten / Google Cloud EMEA Limited');
+    expect($rows[1]->description)->toBe('Kosten / Wolkdienst EMEA Limited');
     expect($rows[1]->counterpartyName)->toBe($rows[0]->counterpartyName);
     expect($rows[1]->postedAt->toDateString())->toBe($rows[0]->postedAt->toDateString());
     expect($rows[1]->sourceRowIndex)->toBe($rows[0]->sourceRowIndex + 1);

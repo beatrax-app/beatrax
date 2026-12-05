@@ -36,23 +36,23 @@ function settledLegIcsMatcher(): IcsReceiptMatcher
 
 it('settles a foreign ICS charge in the euros the statement prints', function (): void {
     $outcome = settledLegIcsMatcher()->match(settledLegEml(implode("\n", [
-        'Verkoper: AUGMENT CODE',
-        'Bedrag: USD 50,00 Af',
-        "Bedrag in euro's: EUR 43,71",
+        'Verkoper: PIXEL FORGE',
+        'Bedrag: USD 64,00 Af',
+        "Bedrag in euro's: EUR 55,56",
         'Referentienummer: XYZ124',
     ])));
 
     expect($outcome->kind)->toBe(MatchOutcomeKind::Parsed)
-        ->and($outcome->parsed?->amountMinor)->toBe(-5000)
+        ->and($outcome->parsed?->amountMinor)->toBe(-6400)
         ->and($outcome->parsed?->currency)->toBe(Currency::Usd->value)
-        ->and($outcome->parsed?->settledAmountMinor)->toBe(-4371)
+        ->and($outcome->parsed?->settledAmountMinor)->toBe(-5556)
         ->and($outcome->parsed?->settledCurrency)->toBe(Currency::Eur->value);
 });
 
 it('withholds a foreign ICS charge whose euro leg the message never states', function (): void {
     $outcome = settledLegIcsMatcher()->match(settledLegEml(implode("\n", [
-        'Verkoper: AUGMENT CODE',
-        'Bedrag: USD 50,00 Af',
+        'Verkoper: PIXEL FORGE',
+        'Bedrag: USD 64,00 Af',
         'Referentienummer: XYZ124',
     ])));
 
@@ -62,23 +62,23 @@ it('withholds a foreign ICS charge whose euro leg the message never states', fun
 
 it('carries the direction of the charge onto its euro leg', function (): void {
     $outcome = settledLegIcsMatcher()->match(settledLegEml(implode("\n", [
-        'Verkoper: AUGMENT CODE',
-        'Bedrag: USD 50,00 Bij',
-        "Bedrag in euro's: EUR 43,71",
+        'Verkoper: PIXEL FORGE',
+        'Bedrag: USD 64,00 Bij',
+        "Bedrag in euro's: EUR 55,56",
     ])));
 
-    expect($outcome->parsed?->amountMinor)->toBe(5000)
-        ->and($outcome->parsed?->settledAmountMinor)->toBe(4371);
+    expect($outcome->parsed?->amountMinor)->toBe(6400)
+        ->and($outcome->parsed?->settledAmountMinor)->toBe(5556);
 });
 
 it('leaves a domestic ICS charge settled in the one currency it names', function (): void {
     $outcome = settledLegIcsMatcher()->match(settledLegEml(implode("\n", [
-        'Verkoper: Flink BV',
-        'Bedrag: EUR 62,82 Af',
+        'Verkoper: Groenhal',
+        'Bedrag: EUR 48,35 Af',
     ])));
 
-    expect($outcome->parsed?->amountMinor)->toBe(-6282)
+    expect($outcome->parsed?->amountMinor)->toBe(-4835)
         ->and($outcome->parsed?->currency)->toBe(Currency::Eur->value)
-        ->and($outcome->parsed?->settledAmountMinor)->toBe(-6282)
+        ->and($outcome->parsed?->settledAmountMinor)->toBe(-4835)
         ->and($outcome->parsed?->settledCurrency)->toBe(Currency::Eur->value);
 });

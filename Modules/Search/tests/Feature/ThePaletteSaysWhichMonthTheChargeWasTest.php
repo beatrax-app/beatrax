@@ -11,11 +11,11 @@ use Modules\Search\Public\Services\SearchQuery;
 
 // Typing "vattenfall" into the palette on the Samsung answered five rows:
 //
-//   Vattenfall Energie 2   -€18.00   Vattenfall Energie 2 · Factuurnr XXXX…
-//   Vattenfall Energie     -€58.17   Vattenfall Energie · KENMERK 410286 …
-//   Vattenfall Energie 2   -€18.00   Vattenfall Energie 2 · Factuurnr XXXX…
-//   Vattenfall Energie     -€58.17   Vattenfall Energie · KENMERK 410286 …
-//   Vattenfall Energie 3   -€14.24   K4T82H XXXX bestelling via Bezorg…
+//   Vattenfall Energie 2   -€21.50   Vattenfall Energie 2 · Factuurnr XXXX…
+//   Vattenfall Energie     -€118.40   Vattenfall Energie · KENMERK 410286 …
+//   Vattenfall Energie 2   -€21.50   Vattenfall Energie 2 · Factuurnr XXXX…
+//   Vattenfall Energie     -€118.40   Vattenfall Energie · KENMERK 410286 …
+//   Vattenfall Energie 3   -€16.30   K4T82H XXXX bestelling via Bezorg…
 //
 // Seven results, five shown, and three pairs of them identical on screen.
 // They are different transactions — a bill charged every month has the same
@@ -36,9 +36,9 @@ it('carries the date that tells one month\'s charge from the next', function ():
             'value_date' => $day,
             'counterparty_name' => 'Vattenfall Energie',
             'counterparty_normalized' => 'vattenfall energie',
-            'amount_minor' => -5817,
-            'settled_amount_minor' => -5817,
-            'description' => 'KENMERK 410286 Pakketpremie Hybride particulier',
+            'amount_minor' => -11840,
+            'settled_amount_minor' => -11840,
+            'description' => 'KENMERK 410286 Termijnbedrag stroom en gas',
         ]);
     }
 
@@ -105,9 +105,9 @@ it('prints the day it sorted the hit by, not the day the card booked it', functi
         'value_date' => '2026-03-31',
         'counterparty_name' => 'Vattenfall Energie',
         'counterparty_normalized' => 'vattenfall energie',
-        'amount_minor' => -5817,
-        'settled_amount_minor' => -5817,
-        'description' => 'KENMERK 410286 Pakketpremie Hybride particulier',
+        'amount_minor' => -11840,
+        'settled_amount_minor' => -11840,
+        'description' => 'KENMERK 410286 Termijnbedrag stroom en gas',
     ]);
 
     /** @var SearchQuery $search */
@@ -125,9 +125,9 @@ it('lists a result row under the day the search filtered it by', function (): vo
         'value_date' => '2026-03-31',
         'counterparty_name' => 'Vattenfall Energie',
         'counterparty_normalized' => 'vattenfall energie',
-        'amount_minor' => -5817,
-        'settled_amount_minor' => -5817,
-        'description' => 'KENMERK 410286 Pakketpremie Hybride particulier',
+        'amount_minor' => -11840,
+        'settled_amount_minor' => -11840,
+        'description' => 'KENMERK 410286 Termijnbedrag stroom en gas',
     ]);
 
     /** @var SearchQuery $search */

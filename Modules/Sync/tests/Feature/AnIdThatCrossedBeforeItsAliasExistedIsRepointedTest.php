@@ -105,7 +105,7 @@ function crossedIdLandedRow(DatabaseManager $db, int $userId, array $ledger, int
     return (int) $db->connection()->table('transactions')->insertGetId([
         'user_id' => $userId, 'account_id' => $ledger['account'], 'type' => 'expense',
         'posted_at' => '2026-02-05', 'booked_at' => '2026-02-05 00:00:00', 'value_date' => '2026-02-05',
-        'amount_minor' => -1167, 'currency' => 'EUR', 'settled_amount_minor' => -1167, 'settled_currency' => 'EUR',
+        'amount_minor' => -1835, 'currency' => 'EUR', 'settled_amount_minor' => -1835, 'settled_currency' => 'EUR',
         'counterparty_normalized' => 'albert heijn', 'normalization_version' => 1,
         'source_format' => 'csv', 'import_run_id' => $ledger['run'], 'source_row_index' => 1,
         'source_ref' => $ref, 'fingerprint' => hash('sha256', $ref), 'fingerprint_version' => 1,

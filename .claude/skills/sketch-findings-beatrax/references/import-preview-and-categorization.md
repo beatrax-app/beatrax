@@ -345,7 +345,7 @@ tr:hover .cat-actions { opacity: 1; }
 ```html
 <div class="popover" id="rename-popover">
   <label class="field-label">Rename this counterparty</label>
-  <input type="text" placeholder="Shell — DOKTER LINDE">
+  <input type="text" placeholder="Shell — Dokter Lindeboomstraat">
   <label class="remember">
     <input type="checkbox" checked>
     <span>

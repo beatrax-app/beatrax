@@ -104,8 +104,8 @@ function camtAround(string $entries): string
 {
     return '<?xml version="1.0" encoding="UTF-8"?>'
         .'<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02"><BkToCstmrStmt>'
-        .'<GrpHdr><MsgId>X</MsgId><CreDtTm>2026-05-12T21:12:27+02:00</CreDtTm></GrpHdr>'
-        .'<Stmt><Id>S</Id><CreDtTm>2026-05-12T21:12:27+02:00</CreDtTm>'
+        .'<GrpHdr><MsgId>X</MsgId><CreDtTm>2026-05-04T10:15:27+02:00</CreDtTm></GrpHdr>'
+        .'<Stmt><Id>S</Id><CreDtTm>2026-05-04T10:15:27+02:00</CreDtTm>'
         .'<Acct><Id><IBAN>NL57ASNB0123456789</IBAN></Id><Ccy>EUR</Ccy></Acct>'
         .$entries
         .'</Stmt></BkToCstmrStmt></Document>';

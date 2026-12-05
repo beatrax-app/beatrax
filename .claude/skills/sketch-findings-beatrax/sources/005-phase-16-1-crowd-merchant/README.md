@@ -46,7 +46,7 @@ and gives privacy-conscious users explicit control (C).
 ## Design Question
 
 When the import pipeline can't turn `BCK*SHELL DOKTER LINDE` into
-"Shell — DOKTER LINDE", we want users to be able to
+"Shell — Dokter Lindeboomstraat", we want users to be able to
 contribute their fix back to a shared list so everyone running
 diederik benefits.
 

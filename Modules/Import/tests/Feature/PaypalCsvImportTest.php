@@ -19,7 +19,7 @@ beforeEach(function (): void {
 // 41 purchase parents plus the 41 funding legs that settled them. The legs
 // used to fold into their parent and contribute nothing, which left the
 // bank-side debit unpaired and the same euros counted twice.
-it('imports the redacted fixture end-to-end with 82 canonical rows', function (): void {
+it('imports the sample fixture end-to-end with 82 canonical rows', function (): void {
     $result = $this->importer->runAndConfirm($this->fixture, 'paypal-csv', $this->fixtureUser);
 
     expect($result->inserted)->toBe(82);
@@ -58,22 +58,22 @@ it('persists rawPayload.format = paypal-csv and an events manifest per imported 
     }
 })->group('phase-4');
 
-it('preserves the dual-amount pair for the Cloudflare USD row', function (): void {
+it('preserves the dual-amount pair for the Domeinhuis USD row', function (): void {
     $this->importer->runAndConfirm($this->fixture, 'paypal-csv', $this->fixtureUser);
 
-    /** @var Transaction|null $cloudflare */
-    $cloudflare = Transaction::query()
-        ->where('counterparty_name', 'Cloudflare Inc')
+    /** @var Transaction|null $domeinhuis */
+    $domeinhuis = Transaction::query()
+        ->where('counterparty_name', 'Domeinhuis Inc')
         ->where('currency', 'USD')
-        ->where('amount_minor', -1046)
+        ->where('amount_minor', -1135)
         ->first();
 
-    expect($cloudflare)->not->toBeNull();
-    /** @var Transaction $cloudflare */
-    expect($cloudflare->currency)->toBe('USD');
-    expect($cloudflare->amount_minor)->toBe(-1046);
-    expect($cloudflare->settled_currency)->toBe('EUR');
-    expect($cloudflare->settled_amount_minor)->toBe(-927);
+    expect($domeinhuis)->not->toBeNull();
+    /** @var Transaction $domeinhuis */
+    expect($domeinhuis->currency)->toBe('USD');
+    expect($domeinhuis->amount_minor)->toBe(-1135);
+    expect($domeinhuis->settled_currency)->toBe('EUR');
+    expect($domeinhuis->settled_amount_minor)->toBe(-1006);
 })->group('phase-4');
 
 it('returns zero new rows when re-importing the same PayPal CSV (idempotency)', function (): void {

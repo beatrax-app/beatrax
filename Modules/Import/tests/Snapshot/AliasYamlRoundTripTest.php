@@ -22,7 +22,7 @@ beforeEach(function (): void {
     // Each generalized_pattern is exactly what PatternGeneralizer produces for
     // its pattern; a mismatch would come back from the diff as a conflict.
     foreach ([
-        ['BCK*SHELL DOKTER LINDE *0123', 'bck*shell DOKTER LINDE', 'Shell Pieter'],
+        ['BCK*SHELL DOKTER LINDE *0123', 'bck*shell dokter linde', 'Shell Dokter'],
         ['ALBERT HEIJN 1245 T07438', 'albert heijn', 'Albert Heijn'],
         ['SPOTIFY P0H8ABC', 'spotify p0h8abc', 'Spotify'],
     ] as [$pattern, $generalized, $friendly]) {
@@ -61,7 +61,7 @@ it('parses the exported YAML back into CorpusEntryDto values with the same patte
     expect($patterns)->toContain('BCK*SHELL DOKTER LINDE *0123');
     expect($patterns)->toContain('ALBERT HEIJN 1245 T07438');
     expect($patterns)->toContain('SPOTIFY P0H8ABC');
-    expect($names)->toContain('Shell Pieter');
+    expect($names)->toContain('Shell Dokter');
     expect($names)->toContain('Albert Heijn');
     expect($names)->toContain('Spotify');
 });

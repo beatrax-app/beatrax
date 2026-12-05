@@ -6,7 +6,7 @@ return [
     'heading' => 'Gi denne motparten nytt navn',
     'raw_label' => 'Kryptisk kode (fra kontoutskriften din)',
     'friendly_label' => 'Forståelig navn',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Husk ":raw" som dette navnet',
     'remember_help' => 'Fremtidige importer får det samme navnet automatisk.',

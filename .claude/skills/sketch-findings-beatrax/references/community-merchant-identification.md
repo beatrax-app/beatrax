@@ -2,7 +2,7 @@
 
 A crowd-sourced corpus of merchant-pattern mappings (YAML in the
 diederik repo) so users worldwide benefit from each other's
-identifications of cryptic transaction strings (`BCK*SHELL PIETER
+identifications of cryptic transaction strings (`BCK*SHELL DOKTER
 NIEUW`, `CCV*KIOSK 7438`, `EUR/IDEAL/00045-...`). The surface has
 three layers, all sharing one suggest-mapping modal.
 
@@ -277,7 +277,7 @@ does it like this:
 
     <div class="field">
       <label class="field-label">Human-friendly merchant name</label>
-      <input type="text" id="modal-name" placeholder="e.g. Shell — DOKTER LINDE">
+      <input type="text" id="modal-name" placeholder="e.g. Shell — Dokter Lindeboomstraat">
     </div>
 
     <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">

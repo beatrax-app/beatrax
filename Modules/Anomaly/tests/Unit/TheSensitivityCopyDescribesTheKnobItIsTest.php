@@ -7,10 +7,10 @@ use Modules\Core\Public\Enums\Locale;
 
 // On the Samsung, /drift → Unusual charges opened with:
 //
-//   Cloudflare Inc · Large charge
-//   baseline -€11.99 → actual: -€12.67 · detected 24 Aug · sensitivity ±50%
+//   Domeinhuis Inc · Large charge
+//   baseline -€13.49 → actual: -€14.26 · detected 24 Aug · sensitivity ±50%
 //
-// -€11.99 to -€12.67 is 5.7%, and the settings copy above it promised
+// -€13.49 to -€14.26 is 5.7%, and the settings copy above it promised
 // "Flag charges more than 50% above your typical spend for that merchant or
 // category." The alert is right and the sentence is wrong: the knob is a
 // 0–100 level mapped onto the trip multiplier of a robust z-score, and its
@@ -94,15 +94,15 @@ it('flags a charge the sensitivity knob never judged at all', function (): void 
     // an alert it raises carries a "sensitivity ±50%" that had no bearing on
     // it. Tie-inclusive by design: a charge that repeats the biggest in its
     // category is exactly what the detector exists to catch.
-    $category = [1199, 2400, 3576, 5817, 5817];
+    $category = [1349, 2400, 3017, 4650, 4650];
 
-    expect(RobustStatistics::exceedsPercentile(5817, $category, RobustStatistics::CATEGORY_PERCENTILE))->toBeTrue();
+    expect(RobustStatistics::exceedsPercentile(4650, $category, RobustStatistics::CATEGORY_PERCENTILE))->toBeTrue();
 
     // And the same charge is nowhere near 50% above the sample it beat, which
     // is what the settings sentence told the reader it would have to be.
     $baseline = RobustStatistics::percentile(array_map('abs', $category), RobustStatistics::CATEGORY_PERCENTILE);
 
-    expect(abs(5817 - $baseline) / $baseline)->toBeLessThan(0.5);
+    expect(abs(4650 - $baseline) / $baseline)->toBeLessThan(0.5);
 });
 
 it('does not describe the knob as a percentage above typical spend', function (): void {

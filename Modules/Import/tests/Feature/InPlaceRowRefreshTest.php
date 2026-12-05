@@ -90,8 +90,8 @@ it('updates the affected row aliasFriendlyName in place when rename-counterparty
     $importRunId = seedPreviewWithThreeRows($this->fixtureUser->id);
 
     Livewire::test(PreviewWizard::class, ['id' => $importRunId])
-        ->dispatch('rename-counterparty:saved', rowIndex: 1, friendlyName: 'Shell Pieter')
-        ->assertSee('Shell Pieter');
+        ->dispatch('rename-counterparty:saved', rowIndex: 1, friendlyName: 'Shell Dokter')
+        ->assertSee('Shell Dokter');
 
     /** @var PreviewCache $cache */
     $cache = app(PreviewCache::class);
@@ -99,7 +99,7 @@ it('updates the affected row aliasFriendlyName in place when rename-counterparty
 
     expect($refreshed)->not->toBeNull();
     expect($refreshed->rows[0]->aliasFriendlyName)->toBe('Already Aliased');
-    expect($refreshed->rows[1]->aliasFriendlyName)->toBe('Shell Pieter');
+    expect($refreshed->rows[1]->aliasFriendlyName)->toBe('Shell Dokter');
     expect($refreshed->rows[2]->aliasFriendlyName)->toBeNull();
 });
 

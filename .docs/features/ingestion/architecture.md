@@ -202,7 +202,7 @@ PaypalCsvAdapter::parse
 ### The ASN positional CSV preset
 
 `CsvPresetRegistry::ASN` reflects the 20-column shape committed in
-`tests/fixtures/asn-sample-1.csv` (a real anonymised 2026 export); the
+`tests/fixtures/asn-sample-1.csv` (an invented statement in the 2026 export layout); the
 full Dutch header-cell → field mapping lives next to the fixture at
 `tests/fixtures/asn-sample-1.md` — keep the two in sync if ASN changes
 the layout. The preset's `acceptedColumnCounts` is `[19, 20]`:
@@ -659,7 +659,7 @@ could not honour a scale even in principle: it stripped the currency
 token off the figure and then threw the token away, hard-requiring two
 fractional digits. That is wrong for the *left* of the ICS statement's
 two amount columns — "Bedrag in vreemde valuta", which
-`ics-sample-1.txt` prints as `50,00 USD`, `8,99 GBP` and `6,00 USD`, and
+`ics-sample-1.txt` prints as `64,00 USD`, `9,25 GBP` and `7,00 USD`, and
 which `IcsPdfAdapter` reads as the row's own `amountMinor` +
 `currency`. A yen amount there carries no fractional digits, so the
 fixed rule refused a legitimate row with "Invalid Dutch amount format".

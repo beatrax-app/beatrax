@@ -31,7 +31,7 @@ it('opens with the raw description prefilled and remember=true by default', func
 it('persists a merchant_aliases row and dispatches rename-counterparty:saved when save succeeds', function (): void {
     Livewire::test(RenameCounterpartyPopover::class)
         ->dispatch('rename-counterparty:open', raw: 'SHELL DOKTER LINDE', rowIndex: 7)
-        ->set('friendly', 'Shell Pieter')
+        ->set('friendly', 'Shell Dokter')
         ->call('save')
         ->assertDispatched('rename-counterparty:saved');
 
@@ -40,7 +40,7 @@ it('persists a merchant_aliases row and dispatches rename-counterparty:saved whe
         ->where('pattern', 'SHELL DOKTER LINDE')
         ->first();
     expect($row)->not->toBeNull();
-    expect($row->friendly_name)->toBe('Shell Pieter');
+    expect($row->friendly_name)->toBe('Shell Dokter');
 });
 
 it('rejects an empty friendly name and writes no merchant_aliases row', function (): void {

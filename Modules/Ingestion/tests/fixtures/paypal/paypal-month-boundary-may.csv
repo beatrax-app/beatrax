@@ -1,0 +1,5 @@
+Datum,Tijd,Tijdzone,Omschrijving,Valuta,"Bruto ","Kosten ",Netto,Saldo,Transactiereferentie,"Van e-mailadres",Naam,"Naam bank",Bankrekening,Verzendkosten,Btw,Factuurreferentie,"Reference Txn ID"
+5/1/2026,00:12:03,Europe/Berlin,"Algemene valutaomrekening",EUR,"-10,06","0,00","-10,06","0,00",O-00000000000000203,,,,,"0,00","0,00",,O-00000000000000201
+5/1/2026,00:12:03,Europe/Berlin,"Algemene valutaomrekening",USD,"11,35","0,00","11,35","0,00",O-00000000000000204,,,,,"0,00","0,00",,O-00000000000000201
+5/2/2026,09:30:00,Europe/Berlin,"Express Checkout-betaling",EUR,"-25,78","0,00","-25,78","-25,78",O-00000000000000205,kaarthouder@example.test,"Example Merchant",,,"0,00","0,00",,
+5/2/2026,09:30:01,Europe/Berlin,"Bankstorting naar PP-rekening",EUR,"25,78","0,00","25,78","0,00",O-00000000000000206,,,,,"0,00","0,00",,O-00000000000000205

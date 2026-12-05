@@ -17,7 +17,7 @@ final class IcsAmountParser
     private const array ISO_CODES = ['EUR', 'USD', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD'];
 
     // A statement has two amount columns, and the left one is not in euros:
-    // ics-sample-1.txt prints "50,00 USD" and "8,99 GBP" there, and the adapter
+    // ics-sample-1.txt prints "64,00 USD" and "9,25 GBP" there, and the adapter
     // reads that column as the row's own amount. $currencyCode is the one the
     // caller just read off the row; without one the euro column's scale holds.
     public function parse(string $raw, ?string $currencyCode = null): int

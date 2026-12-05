@@ -324,8 +324,8 @@ final class CounterpartyTriage extends Component
 
         // settled_amount_minor, not amount_minor: this list is the evidence for
         // a total the index and profile already print from the settled figure,
-        // and a card charged in dollars showed the reader $14.20 against a
-        // €12.67 the same row reads everywhere else in the app.
+        // and a card charged in dollars showed the reader $16.90 against a
+        // €15.08 the same row reads everywhere else in the app.
         $rows = $db->connection()->table('transactions')
             ->join(
                 'accounts as '.NewestTransactionFirst::ACCOUNT,

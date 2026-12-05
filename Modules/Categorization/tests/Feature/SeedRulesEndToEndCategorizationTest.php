@@ -86,9 +86,9 @@ function buildCanonical(int $userId, int $accountId, int $importRunId, int $rowI
     );
 }
 
-it('categorises ≥40% of a live-distribution fixture and stamps provenance on every hit', function (): void {
+it('categorises ≥40% of a household-mix fixture and stamps provenance on every hit', function (): void {
     /** @var list<array{counterparty: string, description: string}> $fixture */
-    $fixture = require __DIR__.'/../Fixtures/seed-rules-live-distribution.php';
+    $fixture = require __DIR__.'/../Fixtures/seed-rules-household-mix.php';
 
     expect($fixture)->not->toBeEmpty();
 
@@ -144,12 +144,12 @@ it('routes every universal-merchant anchor row to its expected category', functi
     $anchors = [
         ['counterparty' => 'Netflix International B.V.', 'expected_slug' => 'subscriptions-streaming'],
         ['counterparty' => 'Google Payment Ireland Ltd.', 'expected_slug' => 'subscriptions-cloud'],
-        ['counterparty' => 'Thuisbezorgd.nl ThuisBezo Utrecht', 'expected_slug' => 'eating-out'],
-        ['counterparty' => 'Flink BV Amsterdam', 'expected_slug' => 'groceries'],
+        ['counterparty' => 'Thuisbezorgd.nl ThuisBezo Tilburg', 'expected_slug' => 'eating-out'],
+        ['counterparty' => 'Flink BV Rotterdam', 'expected_slug' => 'groceries'],
         ['counterparty' => 'KPN Mobiel', 'expected_slug' => 'housing-internet'],
         ['counterparty' => 'Stichting Dierenlot', 'expected_slug' => 'donations'],
         ['counterparty' => 'KOSTEN KASOPNAME 2.00 EUR', 'expected_slug' => 'cash-withdrawal'],
-        ['counterparty' => 'GELDMAAT MOLENHOEKWEG 239 UTRECHT', 'expected_slug' => 'cash-withdrawal'],
+        ['counterparty' => 'GELDMAAT MOLENHOEKWEG 171 TILBURG', 'expected_slug' => 'cash-withdrawal'],
     ];
 
     foreach ($anchors as $i => $anchor) {
@@ -176,7 +176,7 @@ it('routes every universal-merchant anchor row to its expected category', functi
     }
 });
 
-it('keeps anonymised personal-identifier rows uncategorised', function (): void {
+it('keeps personal-identifier rows uncategorised', function (): void {
     $stage = $this->app->make(ApplyAutoCategoryStage::class);
 
     foreach (['EMPLOYER_01', 'P2P_01'] as $i => $counterparty) {
@@ -192,7 +192,7 @@ it('keeps anonymised personal-identifier rows uncategorised', function (): void 
         $outcome = $stage->apply($canonical, $this->user);
 
         expect($outcome->canonical->categoryId)
-            ->toBeNull(sprintf('Anonymised personal identifier "%s" should NOT have been categorised', $counterparty));
+            ->toBeNull(sprintf('Personal counterparty "%s" should NOT have been categorised', $counterparty));
         expect($outcome->canonical->autoCategoryProvenance)->toBeNull();
     }
 });
@@ -296,7 +296,7 @@ it('every personal-identifier-prefix fixture row stays uncategorised under the s
     // with an `EMPLOYER_` / `FAMILY_` / `P2P_` anonymisation prefix — the only
     // signal would be a quiet ratio drop. This walks every such row instead.
     /** @var list<array{counterparty: string, description: string}> $fixture */
-    $fixture = require base_path('Modules/Categorization/tests/Fixtures/seed-rules-live-distribution.php');
+    $fixture = require base_path('Modules/Categorization/tests/Fixtures/seed-rules-household-mix.php');
 
     $personalPrefixes = ['EMPLOYER_', 'FAMILY_', 'P2P_'];
 

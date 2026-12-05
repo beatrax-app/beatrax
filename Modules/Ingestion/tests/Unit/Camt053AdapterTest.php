@@ -35,7 +35,7 @@ it('registers under the camt053 key in the SourceAdapterRegistry', function (): 
     expect($adapter->format())->toBe('camt053');
 })->group('phase-2');
 
-it('parses the anonymised CAMT.053 fixture into SourceTransactionDto rows', function (): void {
+it('parses the sample CAMT.053 fixture into SourceTransactionDto rows', function (): void {
     $dtos = iterator_to_array(
         $this->adapter->parse(base_path('tests/fixtures/asn-camt053-sample-1.xml'), $this->resolver),
         preserve_keys: false,
@@ -165,12 +165,12 @@ it('rejects a CAMT entry that is missing both BookgDt and ValDt to keep the fing
     <BkToCstmrStmt>
         <GrpHdr>
             <MsgId>CAMT053-NO-DATES</MsgId>
-            <CreDtTm>2026-05-12T21:12:27.273942228+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.223456789+02:00</CreDtTm>
         </GrpHdr>
         <Stmt>
             <Id>CAMT053-NO-DATES-0001</Id>
             <ElctrncSeqNb>1</ElctrncSeqNb>
-            <CreDtTm>2026-05-12T21:12:27.229917934+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.123456789+02:00</CreDtTm>
             <Acct>
                 <Id><IBAN>NL57ASNB0123456789</IBAN></Id>
                 <Ccy>EUR</Ccy>
@@ -226,12 +226,12 @@ it('returns a null description when the only remittance present is structured (n
     <BkToCstmrStmt>
         <GrpHdr>
             <MsgId>CAMT053-STRD-ONLY</MsgId>
-            <CreDtTm>2026-05-12T21:12:27.273942228+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.223456789+02:00</CreDtTm>
         </GrpHdr>
         <Stmt>
             <Id>CAMT053-STRD-ONLY-0001</Id>
             <ElctrncSeqNb>1</ElctrncSeqNb>
-            <CreDtTm>2026-05-12T21:12:27.229917934+02:00</CreDtTm>
+            <CreDtTm>2026-05-12T10:15:30.123456789+02:00</CreDtTm>
             <Acct>
                 <Id><IBAN>NL57ASNB0123456789</IBAN></Id>
                 <Ccy>EUR</Ccy>

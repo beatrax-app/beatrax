@@ -31,8 +31,8 @@ final class IcsPdfAdapter implements SourceAdapter
     private const string DIRECTION_OWED_TO_ICS = 'Af';
 
     // The layout reader keeps every pair of text runs at least one space
-    // apart, so a generator that draws 1396.85 as two runs hands this adapter
-    // "1. 416,50". Raw bytes rather than \x{00A0} because these anchors run
+    // apart, so a generator that draws 1.396,85 as two runs hands this adapter
+    // "1. 396,85". Raw bytes rather than \x{00A0} because these anchors run
     // without /u, for the reason the linked section gives.
     /**
      * @link ../../../../../.docs/features/ingestion/ics-pdf-text-extraction.md#a-figure-a-run-boundary-split-in-two

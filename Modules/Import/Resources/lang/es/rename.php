@@ -6,7 +6,7 @@ return [
     'heading' => 'Cambiar el nombre de esta contraparte',
     'raw_label' => 'Código misterioso (de tu extracto)',
     'friendly_label' => 'Nombre legible',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Recordar ":raw" con este nombre',
     'remember_help' => 'Las futuras importaciones reciben el mismo nombre automáticamente.',

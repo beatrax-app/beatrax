@@ -14,9 +14,9 @@ use Modules\Ledger\Public\ValueObjects\Money;
 
 // A card charged in dollars and settled in euros: the two figures differ in
 // both number and currency, which no other fixture in this module builds.
-const FX_NATIVE_MINOR = -1420;
+const FX_NATIVE_MINOR = -1690;
 
-const FX_SETTLED_MINOR = -1267;
+const FX_SETTLED_MINOR = -1508;
 
 function cpFxUser(string $username): User
 {
@@ -47,9 +47,9 @@ function cpFxCounterparty(int $userId, string $slug, string $type): int
         'user_id' => $userId,
         'type' => $type,
         'slug' => $slug,
-        'display_name' => 'Cloudflare Inc',
+        'display_name' => 'Domeinhuis Inc',
         'iban' => null,
-        'merchant_name' => $type === 'merchant' ? 'Cloudflare Inc' : null,
+        'merchant_name' => $type === 'merchant' ? 'Domeinhuis Inc' : null,
         'metadata' => null,
         'created_at' => $now,
         'updated_at' => $now,

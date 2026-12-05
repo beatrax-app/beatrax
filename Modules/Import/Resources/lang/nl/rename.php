@@ -6,7 +6,7 @@ return [
     'heading' => 'Deze tegenpartij hernoemen',
     'raw_label' => 'Mysterieuze code (van je afschrift)',
     'friendly_label' => 'Herkenbare naam',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Onthoud ":raw" als deze naam',
     'remember_help' => 'Toekomstige imports krijgen automatisch dezelfde naam.',

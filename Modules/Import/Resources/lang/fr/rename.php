@@ -6,7 +6,7 @@ return [
     'heading' => 'Renommer ce tiers',
     'raw_label' => 'Code mystère (issu de ton relevé)',
     'friendly_label' => 'Nom lisible',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Retenir « :raw » sous ce nom',
     'remember_help' => 'Les prochains imports reprendront automatiquement le même nom.',

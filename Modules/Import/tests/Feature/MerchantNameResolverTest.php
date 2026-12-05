@@ -42,13 +42,13 @@ it('returns the friendly name on exact pattern match', function (): void {
     seedAlias(
         $user->id,
         'SHELL DOKTER LINDE *0123',
-        'shell DOKTER LINDE',
-        'Shell Pieter',
+        'shell dokter linde',
+        'Shell Dokter',
     );
 
     $resolver = app(MerchantNameResolver::class);
 
-    expect($resolver->resolve('SHELL DOKTER LINDE *0123', $user->id))->toBe('Shell Pieter');
+    expect($resolver->resolve('SHELL DOKTER LINDE *0123', $user->id))->toBe('Shell Dokter');
 });
 
 it('isolates aliases by user_id even when a foreign user owns a matching generalized pattern', function (): void {
@@ -58,14 +58,14 @@ it('isolates aliases by user_id even when a foreign user owns a matching general
     seedAlias(
         $owner->id,
         'SHELL DOKTER LINDE *0001',
-        'shell DOKTER LINDE',
-        'Shell Pieter',
+        'shell dokter linde',
+        'Shell Dokter',
     );
 
     $resolver = app(MerchantNameResolver::class);
 
     expect($resolver->resolve('SHELL DOKTER LINDE NEW', $foreigner->id))->toBeNull();
-    expect($resolver->resolve('SHELL DOKTER LINDE NEW', $owner->id))->toBe('Shell Pieter');
+    expect($resolver->resolve('SHELL DOKTER LINDE NEW', $owner->id))->toBe('Shell Dokter');
 });
 
 it('returns the exact alias friendly name when both exact and generalized aliases match the same row', function (): void {

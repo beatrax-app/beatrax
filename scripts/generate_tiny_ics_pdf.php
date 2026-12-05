@@ -62,9 +62,9 @@ $fixtures = [
     // column the movement the card made — the two are one charge written
     // twice, which is why the euro one is the settled leg on both sides.
     'ics-sample-tiny-foreign.pdf' => [
-        ...$statementLines('43,71', '43,71', '43,71'),
-        '12 apr. 12 apr. SYNTHETIC ICS FOREIGN  50,00 USD  43,71  Af',
-        'Wisselkoers USD  1,14390',
+        ...$statementLines('55,56', '55,56', '55,56'),
+        '12 apr. 12 apr. SYNTHETIC ICS FOREIGN  64,00 USD  55,56  Af',
+        'Wisselkoers USD  1,15200',
     ],
 ];
 

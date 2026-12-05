@@ -147,7 +147,7 @@ it('books a grouped Google Play total rather than missing the receipt', function
 
     $outcome = $matcher->match(groupedEml('googleplay-noreply@google.com', implode("\n", [
         'Order Number: GPA.7777-8888-9999-12345',
-        'Item: Augment Code (1 month)',
+        'Item: Pixel Forge (1 month)',
         'Total: $1 234.56 USD',
     ]), 'Your Google Play Order Receipt'));
 
@@ -162,7 +162,7 @@ it('settles a Google Play receipt at a grouped conversion, not at its dollars', 
 
     $outcome = $matcher->match(groupedEml('googleplay-noreply@google.com', implode("\n", [
         'Order Number: GPA.7777-8888-9999-12345',
-        'Item: Augment Code (1 month)',
+        'Item: Pixel Forge (1 month)',
         'Total: $1 299.00 USD (€1 182,00 EUR)',
     ]), 'Your Google Play Order Receipt'));
 

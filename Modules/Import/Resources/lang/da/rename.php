@@ -6,7 +6,7 @@ return [
     'heading' => 'Omdøb denne modpart',
     'raw_label' => 'Kryptisk kode (fra dit kontoudtog)',
     'friendly_label' => 'Forståeligt navn',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Husk ":raw" som dette navn',
     'remember_help' => 'Fremtidige importer får automatisk det samme navn.',

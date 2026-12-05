@@ -13,7 +13,7 @@ $fixtureTinyPdfs = [
     __DIR__.'/../../Modules/Ingestion/tests/fixtures/ics/ics-sample-tiny-foreign.pdf',
 ];
 
-it('the redacted ICS text fixture contains zero 12-digit-or-longer runs', function () use ($fixtureTxt): void {
+it('the ICS text fixture contains zero 12-digit-or-longer runs', function () use ($fixtureTxt): void {
     $contents = file_get_contents($fixtureTxt);
     if ($contents === false) {
         throw new RuntimeException(sprintf('Could not read ICS text fixture at %s', $fixtureTxt));
@@ -23,11 +23,11 @@ it('the redacted ICS text fixture contains zero 12-digit-or-longer runs', functi
 
     expect($hits)->toBe(0,
         'Committed ICS text fixture must contain zero 12+ contiguous digit runs '
-        .'(re-run scripts/anonymize_ics_text.php on the raw export to refresh the fixture).'
+        .'(every value in it is invented; never paste a bank export into it).'
     );
 })->group('phase-3');
 
-it('the redacted ICS text fixture contains zero IBAN-shaped tokens other than the deterministic placeholder', function () use ($fixtureTxt): void {
+it('the ICS text fixture contains zero IBAN-shaped tokens other than the deterministic placeholder', function () use ($fixtureTxt): void {
     $contents = file_get_contents($fixtureTxt);
     if ($contents === false) {
         throw new RuntimeException(sprintf('Could not read ICS text fixture at %s', $fixtureTxt));
@@ -43,7 +43,7 @@ it('the redacted ICS text fixture contains zero IBAN-shaped tokens other than th
     }
 })->group('phase-3');
 
-it('the redacted ICS text fixture contains the KAARTHOUDER placeholder', function () use ($fixtureTxt): void {
+it('the ICS text fixture contains the KAARTHOUDER placeholder', function () use ($fixtureTxt): void {
     $contents = file_get_contents($fixtureTxt);
     if ($contents === false) {
         throw new RuntimeException(sprintf('Could not read ICS text fixture at %s', $fixtureTxt));
@@ -56,7 +56,7 @@ it('the redacted ICS text fixture contains the KAARTHOUDER placeholder', functio
     );
 })->group('phase-3');
 
-it('the redacted ICS text fixture contains a card-number placeholder', function () use ($fixtureTxt): void {
+it('the ICS text fixture contains a card-number placeholder', function () use ($fixtureTxt): void {
     $contents = file_get_contents($fixtureTxt);
     if ($contents === false) {
         throw new RuntimeException(sprintf('Could not read ICS text fixture at %s', $fixtureTxt));

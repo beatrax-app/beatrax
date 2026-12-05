@@ -112,7 +112,7 @@ it('keeps the row that straddles the month turn in the month the ledger files it
 
     $primeVideo = null;
     foreach ($preview->rows as $row) {
-        if (str_contains((string) $row->counterpartyName, 'Prime Video')) {
+        if (str_contains((string) $row->counterpartyName, 'Movie Vault')) {
             $primeVideo = $row;
         }
     }
@@ -123,7 +123,7 @@ it('keeps the row that straddles the month turn in the month the ledger files it
     Livewire::test(PreviewWizard::class, ['id' => $preview->importRunId])->call('confirm');
 
     /** @var Transaction $stored */
-    $stored = Transaction::query()->where('counterparty_name', 'LIKE', '%Prime Video%')->firstOrFail();
+    $stored = Transaction::query()->where('counterparty_name', 'LIKE', '%Movie Vault%')->firstOrFail();
 
     // The statement reads "31 jan.  01 feb." — the swipe and the booking fall
     // either side of the turn. January is the answer, on the screen that asks

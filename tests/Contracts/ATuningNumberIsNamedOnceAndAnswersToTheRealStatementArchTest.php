@@ -9,10 +9,10 @@ use Modules\Ingestion\Internal\Adapters\Ics\IcsPdfExtractionMap;
 
 // Two numbers deciding when a card statement is due were measured against a
 // fixture the repo itself labels "NOT anonymised from real user data", while a
-// real statement sat beside it printing a deadline twenty-four days past the
-// derived period rather than five. Both halves of that are guarded here: a
-// tuning number is declared once, and the ones this failure was about are held
-// against the real statement rather than against the synthesised one.
+// statement in the issuer's own layout sat beside it printing a deadline
+// twenty-four days past the derived period rather than five. Both halves of that
+// are guarded here: a tuning number is declared once, and the ones this failure
+// was about are held against that statement rather than the synthesised one.
 // @link ../../.docs/conventions/invariants-from-shipped-failures.md#a-tolerance-calibrated-on-a-synthesised-fixture-while-a-real-one-disagrees
 
 // The words a number carries when it is a tolerance, a window or a bound —
@@ -20,9 +20,8 @@ use Modules\Ingestion\Internal\Adapters\Ics\IcsPdfExtractionMap;
 // what it was measured against. A CACHE_KEY or a BITMASK is not one of these.
 const TUNING_NUMBER_VOCABULARY = '/(?:^|_)(DAYS|WINDOW|GRACE|TOLERANCE|THRESHOLD|RETENTION|LIMIT|MAX|MIN|SIZE|PAGE|CHUNK|TIMEOUT|TTL|SECONDS|MINUTES|HOURS|EPSILON|FLOOR|CEILING|MARGIN|BUFFER|LAG|PERIOD|STALE|EXPIRY|ATTEMPTS|RETRIES|BACKOFF|INTERVAL|AGE|COUNT|DEPTH|BYTES|PERCENT|OCCURRENCES|PORT)(?:$|_)/';
 
-// The one real ICS statement the repo commits, and the two facts read off it.
-// Its `.md` record states the provenance: "the `pdftotext -layout` extraction
-// of a real Mijn ICS consumer-portal monthly statement".
+// The issuer-shaped ICS statement the repo commits, and the two facts read off it.
+// Its `.md` record says the figures are invented and the layout is the issuer's.
 const REAL_ICS_STATEMENT = 'Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt';
 
 const REAL_ICS_PERIOD_START = '2026-01-15';
@@ -397,7 +396,7 @@ it('sees two classes declaring one number, and leaves a derived constant and a l
     );
 });
 
-it('reads the committed real statement, not the synthesised one it was tuned against', function (): void {
+it('reads the committed issuer-shaped statement, not the synthesised one it was tuned against', function (): void {
     $facts = realIcsStatementFacts();
 
     expect($facts['periodStart'])->toBe(REAL_ICS_PERIOD_START);

@@ -135,11 +135,11 @@ it('refuses a CSV no shipped preset explains', function () use ($fixtures): void
 
 it('follows summer time when a camt.053 creation stamp crosses the boundary', function () use ($fixtures): void {
     $source = (string) file_get_contents($fixtures.'asn-cross-format/february.camt053.xml');
-    expect($source)->toContain('<CreDtTm>2026-05-13T16:13:36.163248858+02:00</CreDtTm>');
+    expect($source)->toContain('<CreDtTm>2026-05-05T11:20:40.223456789+02:00</CreDtTm>');
 
     $result = app(Camt053Rebaser::class)->rebase($source, MonthShift::of(6));
 
-    expect($result->contents)->toContain('<CreDtTm>2026-11-13T16:13:36.163248858+01:00</CreDtTm>');
+    expect($result->contents)->toContain('<CreDtTm>2026-11-05T11:20:40.223456789+01:00</CreDtTm>');
     expect($result->contents)->toContain('<Dt>2026-08-02</Dt>');
 });
 
@@ -147,12 +147,12 @@ it('follows summer time when a camt.053 creation stamp crosses the boundary', fu
 // the value date rather than shifted on its own.
 it('shifts an MT940 statement line and its yearless entry date together', function () use ($fixtures): void {
     $source = (string) file_get_contents($fixtures.'asn-mt940-sample-1.sta');
-    expect($source)->toContain(':61:2602020202D3,99');
+    expect($source)->toContain(':61:2602020202D6,45');
     expect($source)->toContain(':60F:C260202EUR');
 
     $result = app(Mt940Rebaser::class)->rebase($source, MonthShift::of(5));
 
-    expect($result->contents)->toContain(':61:2607020702D3,99');
+    expect($result->contents)->toContain(':61:2607020702D6,45');
     expect($result->contents)->toContain(':60F:C260702EUR');
 });
 

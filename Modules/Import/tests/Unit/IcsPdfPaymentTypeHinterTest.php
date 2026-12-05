@@ -46,7 +46,7 @@ it('maps KOSTEN KASOPNAME rows to PaymentType::Fee at confidence 90', function (
 
 it('maps GELDMAAT ATM rows to PaymentType::Pin', function (): void {
     $hinter = new IcsPdfPaymentTypeHinter;
-    $hint = $hinter->hint(icsRow('GELDMAAT MOLENHOEKWEG 239                         UTRECHT                         NL'), 'ics-pdf');
+    $hint = $hinter->hint(icsRow('GELDMAAT MOLENHOEKWEG 171                         UTRECHT                         NL'), 'ics-pdf');
 
     expect($hint)->not->toBeNull();
     expect($hint?->type)->toBe(PaymentType::Pin);
@@ -62,7 +62,7 @@ it('maps IDEAL BETALING rows to PaymentType::Online', function (): void {
 
 it('returns null when no source-specific keyword matches so the description-keyword fallback can take a shot at the row', function (): void {
     $hinter = new IcsPdfPaymentTypeHinter;
-    $hint = $hinter->hint(icsRow('CLAUDE.AI SUBSCRIPTION                            ANTHROPIC.COM'), 'ics-pdf');
+    $hint = $hinter->hint(icsRow('NOTELY.IO SUBSCRIPTION                            NOTELY.IO'), 'ics-pdf');
 
     expect($hint)->toBeNull();
 });

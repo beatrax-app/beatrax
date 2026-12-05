@@ -120,7 +120,7 @@
                         // Through Money like every other amount in the app. The
                         // hand-rolled number_format here wrote US separators, so
                         // the one table nobody had ever seen with data on a
-                        // device read -€932.60 beside a ledger saying € -13,50.
+                        // device read -€1,234.56 beside a ledger saying € -13,50.
                         $amountFormatted = $row->amountMinor === null
                             ? '—'
                             : Money::ofMinor($row->amountMinor, $row->currency ?? BaseCurrency::value())->format();

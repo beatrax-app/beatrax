@@ -92,7 +92,7 @@ Modules/Categorization/
     ├── Unit/
     ├── Feature/
     └── Fixtures/
-        └── seed-rules-live-distribution.php
+        └── seed-rules-household-mix.php
 ```
 
 The `Category` model and the `merchant_memories` + `merchants` tables

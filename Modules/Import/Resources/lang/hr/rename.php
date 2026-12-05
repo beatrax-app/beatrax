@@ -6,7 +6,7 @@ return [
     'heading' => 'Preimenuj ovu protustranku',
     'raw_label' => 'Tajanstveni kod (s tvog izvoda)',
     'friendly_label' => 'Razumljiv naziv',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Zapamti „:raw” pod ovim nazivom',
     'remember_help' => 'Budući uvozi automatski dobivaju isti naziv.',

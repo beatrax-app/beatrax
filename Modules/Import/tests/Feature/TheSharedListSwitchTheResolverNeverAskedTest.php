@@ -54,14 +54,14 @@ beforeEach(function (): void {
 });
 
 it('keeps the corpus-exact tier silent for a reader who switched the shared list off', function (): void {
-    sharedListGateCorpusRow('SHELL PIETER X', 'shell pieter', 'Shell — DOKTER LINDE');
+    sharedListGateCorpusRow('SHELL DOKTER X', 'shell dokter', 'Shell — Dokter Lindeboomstraat');
     sharedListGateSwitchOff($this->user);
 
-    expect(sharedListGateResolver()->resolve('SHELL PIETER X', $this->user->id))->toBeNull();
+    expect(sharedListGateResolver()->resolve('SHELL DOKTER X', $this->user->id))->toBeNull();
 });
 
 it('keeps the corpus-generalized tier silent for a reader who switched the shared list off', function (): void {
-    sharedListGateCorpusRow('BCK*SHELL ROOT', 'shell pieter', 'Shell — Pieter (generalized)');
+    sharedListGateCorpusRow('BCK*SHELL ROOT', 'shell dokter', 'Shell — Dokter (generalized)');
     sharedListGateSwitchOff($this->user);
 
     expect(sharedListGateResolver()->resolve('BCK*SHELL DOKTER LINDE *0123', $this->user->id))->toBeNull();
@@ -96,30 +96,30 @@ it('still answers from the readers own aliases with the shared list off', functi
 });
 
 it('consults the corpus for a reader who never opened the settings panel', function (): void {
-    sharedListGateCorpusRow('SHELL PIETER X', 'shell pieter', 'Shell — DOKTER LINDE');
+    sharedListGateCorpusRow('SHELL DOKTER X', 'shell dokter', 'Shell — Dokter Lindeboomstraat');
 
-    expect(sharedListGateResolver()->resolve('SHELL PIETER X', $this->user->id))
-        ->toBe('Shell — DOKTER LINDE');
+    expect(sharedListGateResolver()->resolve('SHELL DOKTER X', $this->user->id))
+        ->toBe('Shell — Dokter Lindeboomstraat');
 });
 
 it('gates on the reader whose id it was given, not on whoever switched theirs off', function (): void {
-    sharedListGateCorpusRow('SHELL PIETER X', 'shell pieter', 'Shell — DOKTER LINDE');
+    sharedListGateCorpusRow('SHELL DOKTER X', 'shell dokter', 'Shell — Dokter Lindeboomstraat');
     sharedListGateSwitchOff($this->user);
 
     $other = sharedListGateUser('shared-list-gate-other');
     $resolver = sharedListGateResolver();
 
-    expect($resolver->resolve('SHELL PIETER X', $other->id))->toBe('Shell — DOKTER LINDE')
-        ->and($resolver->resolve('SHELL PIETER X', $this->user->id))->toBeNull();
+    expect($resolver->resolve('SHELL DOKTER X', $other->id))->toBe('Shell — Dokter Lindeboomstraat')
+        ->and($resolver->resolve('SHELL DOKTER X', $this->user->id))->toBeNull();
 });
 
 it('stops consulting the corpus as soon as the reader switches the shared list off', function (): void {
-    sharedListGateCorpusRow('SHELL PIETER X', 'shell pieter', 'Shell — DOKTER LINDE');
+    sharedListGateCorpusRow('SHELL DOKTER X', 'shell dokter', 'Shell — Dokter Lindeboomstraat');
     $resolver = sharedListGateResolver();
 
-    expect($resolver->resolve('SHELL PIETER X', $this->user->id))->toBe('Shell — DOKTER LINDE');
+    expect($resolver->resolve('SHELL DOKTER X', $this->user->id))->toBe('Shell — Dokter Lindeboomstraat');
 
     sharedListGateSwitchOff($this->user);
 
-    expect($resolver->resolve('SHELL PIETER X', $this->user->id))->toBeNull();
+    expect($resolver->resolve('SHELL DOKTER X', $this->user->id))->toBeNull();
 });

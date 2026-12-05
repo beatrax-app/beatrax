@@ -86,7 +86,7 @@ it('persists settled_amount_minor and settled_currency for an EUR-native row', f
 it('persists native + settled + fx_rate_used for a foreign-currency row', function (): void {
     // The tiny synthetic PDF has only an EUR-native row, so the extractor is
     // doubled out for the redacted .txt fixture, which carries three real FX
-    // rows (Augment Code USD/EUR, Audible UK GBP/EUR, Vitrus USD/EUR).
+    // rows (Pixel Forge USD/EUR, Tonecast UK GBP/EUR, Lumora USD/EUR).
     $fixtureTxt = base_path('Modules/Ingestion/tests/fixtures/ics/ics-sample-1.txt');
     $extractorDouble = new class($fixtureTxt) extends PdfTextExtractor
     {
@@ -117,18 +117,18 @@ it('persists native + settled + fx_rate_used for a foreign-currency row', functi
     $importer = $this->app->make(RunsImports::class);
     $importer->runAndConfirm($this->tinyPdf, 'ics-pdf', $this->fixtureUser);
 
-    /** @var Transaction|null $augment */
-    $augment = Transaction::query()->where('counterparty_name', 'LIKE', '%AUGMENT%')->first();
+    /** @var Transaction|null $pixelForge */
+    $pixelForge = Transaction::query()->where('counterparty_name', 'LIKE', '%PIXEL FORGE%')->first();
 
-    expect($augment)->not->toBeNull();
-    /** @var Transaction $augment */
-    expect($augment->currency)->toBe('USD');
-    expect($augment->amount_minor)->toBe(-5000);
-    expect($augment->settled_amount_minor)->toBe(-4371);
-    expect($augment->settled_currency)->toBe('EUR');
-    // The column holds '0.87420000' at scale 8; SQLite trims the trailing
+    expect($pixelForge)->not->toBeNull();
+    /** @var Transaction $pixelForge */
+    expect($pixelForge->currency)->toBe('USD');
+    expect($pixelForge->amount_minor)->toBe(-6400);
+    expect($pixelForge->settled_amount_minor)->toBe(-5556);
+    expect($pixelForge->settled_currency)->toBe('EUR');
+    // The column holds '0.86812500' at scale 8; SQLite trims the trailing
     // zeros back out when reading the stored text.
-    expect((string) $augment->fx_rate_used)->toBe('0.8742');
+    expect((string) $pixelForge->fx_rate_used)->toBe('0.868125');
 })->group('phase-3');
 
 it('persists rawPayload.format = ics-pdf and a non-empty extractedText per row', function (): void {

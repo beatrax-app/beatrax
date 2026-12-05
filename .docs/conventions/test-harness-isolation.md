@@ -101,7 +101,7 @@ each keyed by an IBAN that is load-bearing somewhere else:
 
 | IBAN | Why this exact literal |
 |---|---|
-| `NL57ASNB0123456789` | The anonymisation value baked into `tests/fixtures/asn-sample-1.csv`; `EloquentAccountResolver` looks it up directly. Changing it breaks the CSV fixture. |
+| `NL57ASNB0123456789` | The invented account number baked into `tests/fixtures/asn-sample-1.csv`; `EloquentAccountResolver` looks it up directly. Changing it breaks the CSV fixture. |
 | `ICS-CARD` | The synthetic own-IBAN literal `IcsPdfAdapter` emits for every parsed ICS PDF row. |
 | `PAYPAL` | The synthetic own-IBAN literal `PaypalCsvAdapter` emits for every parsed PayPal Activity Download row. |
 

@@ -6,7 +6,7 @@ return [
     'heading' => 'Přejmenuj tuto protistranu',
     'raw_label' => 'Záhadný kód (z tvého výpisu z účtu)',
     'friendly_label' => 'Srozumitelný název',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Zapamatovat si „:raw“ pod tímto názvem',
     'remember_help' => 'Budoucí importy dostanou stejný název automaticky.',

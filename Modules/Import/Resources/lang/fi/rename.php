@@ -6,7 +6,7 @@ return [
     'heading' => 'Nimeä tämä vastapuoli uudelleen',
     'raw_label' => 'Salakielinen koodi (tiliotteeltasi)',
     'friendly_label' => 'Selkeä nimi',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Muista ":raw" tällä nimellä',
     'remember_help' => 'Tulevat tuonnit saavat saman nimen automaattisesti.',

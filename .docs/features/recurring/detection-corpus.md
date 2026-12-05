@@ -124,16 +124,15 @@ find it. The user can widen that series' tolerance to 50% by hand, which
 the next sweep then honours — but the default refuses to guess, because
 the alternative is a "series" whose amount means nothing.
 
-## The real-data fixture
+## The six-month placeholder
 
-`tests/fixtures/real/anonymised-asn-ics-6mo.php` is a placeholder. It is
-intended to hold a six-month anonymised export from a real ASN current
-account and an ICS credit-card statement, and currently returns an empty
-transaction list so the file lookup stays deterministic and the scaffold
-runs. The work it is waiting on is the anonymisation itself: scrubbing
-personal data out of a real export while keeping counterparty IBANs
-stable as deterministic tokens, since randomising them would destroy the
-exact clustering property the fixture would exist to test.
+`tests/fixtures/real/anonymised-asn-ics-6mo.php` is a placeholder. It
+returns an empty transaction list so the file lookup stays deterministic and
+the scaffold runs. If it is ever filled, fill it with invented data that keeps
+each counterparty's IBAN stable, since randomising them would destroy the exact
+clustering property the fixture would exist to test. Never fill it from a bank
+export, however thoroughly scrubbed: amounts, dates and habits identify a person
+after the names are gone.
 
 ## What is and is not exercised today
 

@@ -27,7 +27,7 @@ it('reports its stable format identifier as paypal-csv', function (): void {
     expect($this->adapter->format())->toBe('paypal-csv');
 })->group('phase-4');
 
-it('parses the redacted fixture into 82 canonical SourceTransactionDto rows', function (): void {
+it('parses the sample fixture into 82 canonical SourceTransactionDto rows', function (): void {
     /** @var list<SourceTransactionDto> $dtos */
     $dtos = iterator_to_array($this->adapter->parse($this->fixture, $this->resolver), false);
 
@@ -49,24 +49,24 @@ it('emits monotonically increasing sourceRowIndex starting at zero', function ()
     }
 })->group('phase-4');
 
-it('yields the dual-amount pair for the Cloudflare USD chain (FX-direction safety net)', function (): void {
+it('yields the dual-amount pair for the Domeinhuis USD chain (FX-direction safety net)', function (): void {
     /** @var list<SourceTransactionDto> $dtos */
     $dtos = iterator_to_array($this->adapter->parse($this->fixture, $this->resolver), false);
 
-    $cloudflareUsd = null;
+    $domeinhuisUsd = null;
     foreach ($dtos as $dto) {
-        if ($dto->counterpartyName === 'Cloudflare Inc' && $dto->currency === 'USD' && $dto->amountMinor === -1046) {
-            $cloudflareUsd = $dto;
+        if ($dto->counterpartyName === 'Domeinhuis Inc' && $dto->currency === 'USD' && $dto->amountMinor === -1135) {
+            $domeinhuisUsd = $dto;
             break;
         }
     }
 
-    expect($cloudflareUsd)->not->toBeNull();
-    /** @var SourceTransactionDto $cloudflareUsd */
-    expect($cloudflareUsd->currency)->toBe('USD');
-    expect($cloudflareUsd->amountMinor)->toBe(-1046);
-    expect($cloudflareUsd->settledCurrency)->toBe('EUR');
-    expect($cloudflareUsd->settledAmountMinor)->toBe(-927);
+    expect($domeinhuisUsd)->not->toBeNull();
+    /** @var SourceTransactionDto $domeinhuisUsd */
+    expect($domeinhuisUsd->currency)->toBe('USD');
+    expect($domeinhuisUsd->amountMinor)->toBe(-1135);
+    expect($domeinhuisUsd->settledCurrency)->toBe('EUR');
+    expect($domeinhuisUsd->settledAmountMinor)->toBe(-1006);
 })->group('phase-4');
 
 it('exposes a populated StatementSummaryData via statementMetadata() after parse() completes', function (): void {
@@ -133,7 +133,7 @@ it('carries the currency the rows settled in rather than stamping euro on it', f
     expect($metadata)->toBeInstanceOf(StatementSummaryData::class);
     /** @var StatementSummaryData $metadata */
     expect($metadata->closingBalanceCurrency)->toBe('USD');
-    expect($metadata->closingBalanceMinor)->toBe(-1046);
+    expect($metadata->closingBalanceMinor)->toBe(-1135);
 })->group('phase-4');
 
 // A wallet whose rows settle in more than one denomination has no single

@@ -23,7 +23,7 @@ function writeTempXml(string $body, string $prefix = ''): string
     return $tmp;
 }
 
-it('accepts the real anonymized ASN fixture and reports its profile', function (): void {
+it('accepts the sample ASN fixture and reports its profile', function (): void {
     $result = $this->sniffer->sniff(
         base_path('tests/fixtures/asn-sample-1.csv'),
         CsvPresetRegistry::ASN,
@@ -103,7 +103,7 @@ it('rejects an unknown declared format', function (): void {
     ))->toThrow(SniffMismatchException::class, 'Unsupported sniff target');
 });
 
-it('accepts the anonymised ASN CAMT.053 001.02 fixture and returns format=camt053', function (): void {
+it('accepts the sample ASN CAMT.053 001.02 fixture and returns format=camt053', function (): void {
     $result = $this->sniffer->sniff(
         base_path('tests/fixtures/asn-camt053-sample-1.xml'),
         'camt053',

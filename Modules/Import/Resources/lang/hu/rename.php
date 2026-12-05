@@ -6,7 +6,7 @@ return [
     'heading' => 'Ennek a partnernek az átnevezése',
     'raw_label' => 'Rejtélyes kód (a számlakivonatodból)',
     'friendly_label' => 'Ember számára érthető név',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'A(z) „:raw” megjegyzése ezen a néven',
     'remember_help' => 'A jövőbeli importok automatikusan ezt a nevet kapják.',

@@ -74,13 +74,13 @@ it('draws every IBAN in groups a reader can compare, never split mid-identifier'
     $html = Livewire::test(PreviewWizard::class, ['id' => $preview->importRunId])->html();
 
     expect($html)->toContain('<strong class="font-medium">NL57 ASNB 0123 4567 89</strong>')
-        ->and($html)->toContain('<span class="font-mono text-xs">NL68 BANK 0000 0000 01</span>')
-        ->and($html)->toContain('<span class="font-mono text-xs">NL41 BANK 0000 0000 02</span>');
+        ->and($html)->toContain('<span class="font-mono text-xs">NL55 BANK 0000 0000 41</span>')
+        ->and($html)->toContain('<span class="font-mono text-xs">NL28 BANK 0000 0000 42</span>');
 
     // Nothing the reader reads carries the unbroken form. The compact IBAN is
     // still in the page -- nameAccount() takes it as an argument -- so this
     // looks at rendered text only.
     $text = strip_tags($html);
     expect($text)->not->toContain('NL57ASNB0123456789')
-        ->and($text)->not->toContain('NL68BANK0000000001');
+        ->and($text)->not->toContain('NL55BANK0000000041');
 });

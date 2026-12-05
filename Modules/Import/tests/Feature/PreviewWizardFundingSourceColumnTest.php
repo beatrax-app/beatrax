@@ -51,13 +51,13 @@ it('renders the counterparty IBAN in the Funding source cell', function (): void
     }
 
     expect($rowWithIban)->not->toBeNull();
-    expect($rowWithIban->counterpartyIban)->toBe('NL68BANK0000000001');
+    expect($rowWithIban->counterpartyIban)->toBe('NL55BANK0000000041');
 
     // The literal the cell has to draw, not Iban::grouped() run twice: reading
     // the expectation out of the function under test passes for any grouping
     // it happens to produce, including one that breaks in the wrong place.
     Livewire::test(PreviewWizard::class, ['id' => $preview->importRunId])
-        ->assertSee('NL68 BANK 0000 0000 01')
+        ->assertSee('NL55 BANK 0000 0000 41')
         ->assertDontSee($rowWithIban->counterpartyIban);
 });
 

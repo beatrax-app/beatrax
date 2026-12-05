@@ -161,8 +161,8 @@ and the assertion — see
   [a direction nothing states is not a charge](architecture.md#a-direction-nothing-states-is-not-a-charge).
 - **A foreign ICS charge settles in euros on both sources or on
   neither.** `TheSettledLegIsTheColumnTheCardBillsInTest` reads the
-  mail's own euro label (`-5000 USD / -4371 EUR`, where `main`
-  answered `-5000 USD / -5000 USD`) and withholds
+  mail's own euro label (`-6400 USD / -5556 EUR`, where `main`
+  answered `-6400 USD / -6400 USD`) and withholds
   `ics_euro_leg_unstated` where the message states no euro figure.
   `Contracts/FingerprintParityTest` is what stops the two sources
   drifting again: its `ics foreign` pair runs

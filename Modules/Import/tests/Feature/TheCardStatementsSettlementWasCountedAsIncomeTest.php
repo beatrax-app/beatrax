@@ -9,7 +9,7 @@ use Modules\Ledger\Models\Account;
 use Modules\Ledger\Public\Dto\CanonicalTransaction;
 
 // The figures are the committed ICS fixture's own: ics-sample-1.txt books
-// "23 jan. 23 jan. IDEAL BETALING, DANK U 512.38 Bij", and the adapter's
+// "23 jan. 23 jan. IDEAL BETALING, DANK U 512,38 Bij", and the adapter's
 // snapshot yields it as +51238 with counterpartyIban null.
 /** @link ../../../../.docs/architecture/ingestion-pipeline.md#4-transaction-type-classification-classifytransactiontype */
 beforeEach(function (): void {

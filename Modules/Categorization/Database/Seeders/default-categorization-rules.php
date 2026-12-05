@@ -74,7 +74,6 @@ return [
     ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'LeasePlan'],
     ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'ANWB Energie'],
     ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'Flitsmeister'],
-    ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'Voorbeeldbedrijf'],
     ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'Allego'],
     ['category' => 'transport-car', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'Fastned'],
     ['category' => 'transport-fuel', 'field' => 'counterparty', 'match' => 'contains', 'value' => 'Shell'],

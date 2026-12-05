@@ -14,8 +14,8 @@ use Modules\Ingestion\Public\Dto\SourceTransactionDto;
 use Modules\Ingestion\Public\Services\HeaderSniffer;
 
 // An ICS statement has two amount columns — "Bedrag in vreemde valuta" beside
-// "Bedrag in euro's" — and ics-sample-1.txt prints 50,00 USD, 8,99 GBP and
-// 6,00 USD in the first of them. The adapter reads that column as the row's
+// "Bedrag in euro's" — and ics-sample-1.txt prints 64,00 USD, 9,25 GBP and
+// 7,00 USD in the first of them. The adapter reads that column as the row's
 // own amount and currency, so the amount parser was the one boundary in this
 // module deciding the fractional-digit count without asking the currency: a
 // yen has none, and a JPY row was refused outright.
@@ -77,9 +77,9 @@ it('reads a yen row in the foreign column at the yen\'s own scale', function ():
 it('still reads the two-decimal foreign currencies the committed statement prints', function (string $raw, string $currency, int $expected): void {
     expect($this->parser->parse($raw, $currency))->toBe($expected);
 })->with([
-    'the USD row' => ['50,00', 'USD', 5000],
+    'the USD row' => ['64,00', 'USD', 6400],
     'the GBP row' => ['8,99', 'GBP', 899],
-    'the euro column' => ['1396.85', 'EUR', 139685],
+    'the euro column' => ['1.396,85', 'EUR', 139685],
 ]);
 
 // The scale cuts both ways. A shape the currency cannot hold has to stay a
@@ -93,7 +93,7 @@ it('refuses a shape the named currency cannot hold', function (string $raw, ?str
     'one decimal in a currency with none' => ['12,3', 'JPY'],
     'a bare integer run with no currency named' => ['1.234', null],
     'a bare integer run in euros' => ['1.234', 'EUR'],
-    'exchange-rate precision in euros' => ['1,14390', 'EUR'],
+    'exchange-rate precision in euros' => ['1,15200', 'EUR'],
 ]);
 
 it('keeps the sign and the trailing-minus form at a scale of one', function (): void {

@@ -1,0 +1,102 @@
+International Card Services BV                                 www.icscards.nl
+Postbus 23225                                                  Bankrek. NL95BANK0000000000
+1100 DS Diemen                                                 BIC: ABNANL2A
+Telefoon +31 6 0000 0000                                       ICS identiﬁcatienummer bij incasso:
+Kvk Amsterdam nr. 33.200.596                                   NL95BANK0000000000
+
+
+
+
+ Datum                                       ICS-klantnummer                             Volgnummer                                  Bladnummer
+ 15 februari 2026                            KLANTNUMMER                                 2                                           1 van 2
+ Vorig openstaand saldo                      Totaal ontvangen betalingen                 Totaal nieuwe uitgaven                      Nieuw openstaand saldo
+ € 512,38                             Af     € 512,38                 Bij                € 1.396,85                           Af     € 1.396,85             Af
+
+
+
+ Datum      Datum                   Omschrijving                                                                                   Bedrag in                    Bedrag
+ transactie boeking                                                                                                                vreemde valuta               in euro's
+ 22 jan.         22 jan.            IDEAL BETALING, DANK U                                                                                                         512,38      Bij
+ Uw Card met als laatste vier cijfers XXXX (****-****-****-XXXX)
+ KAARTHOUDER
+ 15 jan.         16 jan.            KOSTEN KASOPNAME                                                                                                                  3,60     Af
+ 15 jan.         16 jan.            GELDMAAT MOLENHOEKWEG 171                         TILBURG                         NL                                             90,00     Af
+ 17 jan.         18 jan.            KOSTEN KASOPNAME                                                                                                                   2,80    Af
+ 17 jan.         18 jan.            GELDMAAT MOLENHOEKWEG 171                         TILBURG                         NL                                             70,00     Af
+ 18 jan.         19 jan.            Groenhal                                          Rotterdam                       NL                                             48,35     Af
+ 19 jan.         20 jan.            KOSTEN KASOPNAME                                                                                                                  3,20     Af
+ 19 jan.         20 jan.            GELDMAAT MOLENHOEKWEG 171                         TILBURG                         NL                                             80,00     Af
+ 21 jan.         22 jan.            KOSTEN KASOPNAME                                                                                                                  1,20     Af
+ 21 jan.         22 jan.            GELDMAAT MOLENHOEKWEG 171                         TILBURG                         NL                                             30,00     Af
+ 22 jan.         23 jan.            PIXEL FORGE                                       WWW.PIXELFORG                   US           64,00 USD                          55,56    Af
+                                    Wisselkoers USD                                   1,15200
+ 23 jan.         24 jan.            Leesclub-NL*4K2MT8Q16                             www.leescl.nl                   LU                                               3,49    Af
+ 25 jan.         26 jan.            Tonecast UK                                       tone.co/pymt                    GB           9,25 GBP                           10,75    Af
+                                    Wisselkoers GBP                                   1,16200
+ 28 jan.         28 jan.            LUMORA                                            SLEEP-SOUNDS                    US           7,00 USD                             6,10   Af
+                                    Wisselkoers USD                                   1,14783
+ 28 jan.         29 jan.            NOTELY.IO SUBSCRIPTION                            NOTELY.IO                       US                                               17,95   Af
+ 28 jan.         29 jan.            Groenhal                                          Rotterdam                       NL                                              36,72    Af
+ 29 jan.         30 jan.            KOSTEN KASOPNAME                                                                                                                   6,00    Af
+ 29 jan.         30 jan.            GELDMAAT MOLENHOEKWEG 171                         TILBURG                         NL                                            150,00     Af
+ 29 jan.         30 jan.            Groenhal                                          Rotterdam                       NL                                              51,08    Af
+ 29 jan.         30 jan.            NOTELY.IO SUBSCRIPTION                            NOTELY.IO                       US                                             163,27    Af
+ 31 jan.         01 feb.            Movie Vault *KL7041926                            movievault.nl                   GB                                               7,99    Af
+ 01 feb.         02 feb.            KOSTEN KASOPNAME                                                                                                                   4,40    Af
+
+
+
+
+             Nu beschikbaar: Apple Pay! Voeg eenvoudig uw Card aan uw Apple Wallet toe in onze app.
+
+
+
+
+  Uw betalingen aan International Card Services BV zijn bijgewerkt tot 15 februari 2026.
+
+  Het minimaal te betalen bedrag ad € 1.396,85 verwachten wij voor 8 maart 2026 op rekening NL95 BANK 0000 0000 00 t.n.v. ICS in Diemen.
+  Vermeld bij uw betaling altijd uw ICS-klantnummer KLANTNUMMER.
+
+
+
+
+  Bestedingslimiet                                               Minimaal te betalen bedrag
+  € 3.000,00                                                     € 1.396,85
+
+
+
+
+Dit product valt onder het depositogarantiestelsel. Meer informatie vindt u op www.icscards.nl/depositogarantiestelsel en op het informatieblad dat u jaarlijks ontvangt.
+                                                                                               Datum                                                                                                                                                ICS-klantnummer                 Volgnummer                      Bladnummer
+                                                                                               15 februari 2026                                                                                                                                     KLANTNUMMER                     2                               2 van 2
+                                                                                               Vorig openstaand saldo                                                                                                                               Totaal ontvangen betalingen     Totaal nieuwe uitgaven          Nieuw openstaand saldo
+                                                                                               € 512,38                                                                                                                                        Af   € 512,38                 Bij    € 1.396,85               Af     € 1.396,85             Af
+
+
+
+                                                                                                                       Datum      Datum                                                                                                       Omschrijving                                                        Bedrag in         Bedrag
+                                                                                                                       transactie boeking                                                                                                                                                                         vreemde valuta    in euro's
+                                                                                                                       01 feb.                                                                                                      02 feb.   GELDMAAT MOLENHOEKWEG 171            TILBURG             NL                              110,00    Af
+                                                                                                                       02 feb.                                                                                                      03 feb.   OFFICE*WERKPLEK SAMEN                CC OFFICE.TST       IE                               84,60    Af
+                                                                                                                       03 feb.                                                                                                      04 feb.   KOSTEN KASOPNAME                                                                            1,60   Af
+                                                                                                                       03 feb.                                                                                                      04 feb.   GELDMAAT MOLENHOEKWEG 171            TILBURG             NL                               40,00    Af
+                                                                                                                       03 feb.                                                                                                      04 feb.   Hostnest                             Rotterdam-Cen       NL                                13,31   Af
+                                                                                                                       05 feb.                                                                                                      06 feb.   Groenhal                             Rotterdam           NL                               44,19    Af
+                                                                                                                       06 feb.                                                                                                      07 feb.   Maaltijdbus.nl MaaltijdBu            Tilburg             NL                               31,47    Af
+                                                                                                                       08 feb.                                                                                                      09 feb.   Groenhal                             Rotterdam           NL                               53,28    Af
+                                                                                                                       08 feb.                                                                                                      09 feb.   Puzzeli                              puzzeli.nl          MT                               35,00    Af
+                                                                                                                       08 feb.                                                                                                      12 feb.   PAYPAL *NOVEX LTD                    KLANTNUMMER         GB                                16,25   Af
+                                                                                                                       09 feb.                                                                                                      10 feb.   Maaltijdbus.nl MaaltijdBu            Tilburg             NL                               28,65    Af
+                                                                                                                       10 feb.                                                                                                      11 feb.   STIJL* K31560-88024713               STIJL.COM           US                                15,50   Af
+                                                                                                                       11 feb.                                                                                                      12 feb.   Groenhal                             Rotterdam           NL                               39,84    Af
+                                                                                                                       12 feb.                                                                                                      13 feb.   KOSTEN KASOPNAME                                                                            0,80   Af
+                                                                                                                       12 feb.                                                                                                      13 feb.   GELDMAAT MOLENHOEKWEG 171            TILBURG             NL                               20,00    Af
+                                                                                                                       12 feb.                                                                                                      13 feb.   Maaltijdbus.nl MaaltijdBu            Tilburg             NL                                19,90   Af
+                                                                                                                          Nu beschikbaar: Apple Pay! Voeg eenvoudig uw Card aan uw Apple Wallet toe in onze app.
+                                                                                                                                    Uw betalingen aan International Card Services BV zijn bijgewerkt tot 15 februari 2026.
+Het minimaal te betalen bedrag ad € 1.396,85 verwachten wij voor 8 maart 2026 op rekening NL95 BANK 0000 0000 00 t.n.v. ICS in Diemen. Vermeld bij uw betaling altijd uw ICS-klantnummer KLANTNUMMER.
+                                                                                                                                                                                                                 Bestedingslimiet
+                                                                                                                                                                                                                     € 3.000,00
+                                                                                                                                                                                                  Minimaal te betalen bedrag
+                                                                                                                                                                                                                       € 1.396,85
+                                             Dit product valt onder het depositogarantiestelsel. Meer informatie vindt u op www.icscards.nl/depositogarantiestelsel en op het informatieblad dat u jaarlijks ontvangt.

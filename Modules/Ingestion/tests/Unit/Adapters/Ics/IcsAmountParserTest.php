@@ -26,12 +26,12 @@ it('parses a USD amount with the ISO symbol: $ 12,99 → 1299', function (): voi
     expect($parser->parse('$ 12,99'))->toBe(1299);
 })->group('phase-3');
 
-it('parses a Dutch thousands+decimal amount: 1396.85 → 139685', function (): void {
+it('parses a Dutch thousands+decimal amount: 1.396,85 → 139685', function (): void {
     $parser = new IcsAmountParser;
 
-    expect($parser->parse('1396.85'))->toBe(139685);
-    expect($parser->parse('€ 1396.85'))->toBe(139685);
-    expect($parser->parse('€ 2.500,00'))->toBe(250000);
+    expect($parser->parse('1.396,85'))->toBe(139685);
+    expect($parser->parse('€ 1.396,85'))->toBe(139685);
+    expect($parser->parse('€ 3.000,00'))->toBe(300000);
 })->group('phase-3');
 
 it('rejects a malformed amount string by throwing InvalidAmountException', function (): void {
@@ -82,7 +82,7 @@ it('refuses a convention no ICS statement writes', function (string $raw): void 
     'bare integer run' => ['1234'],
     'period decimal' => ['12.50'],
     'one fractional digit' => ['12,5'],
-    'exchange-rate precision' => ['1,14390'],
+    'exchange-rate precision' => ['1,15200'],
 ])->group('phase-3');
 
 // MoneyInput::MAX_MINOR now bounds the figure, where the hand-rolled multiply

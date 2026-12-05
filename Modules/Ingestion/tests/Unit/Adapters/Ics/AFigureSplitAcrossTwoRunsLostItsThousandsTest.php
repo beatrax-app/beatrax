@@ -15,9 +15,9 @@ use Modules\Ingestion\Public\Services\HeaderSniffer;
 // placed at its own column or one space past what is already written,
 // whichever is further right. So a report generator that draws a grouped
 // figure as two runs, which is what kerning a thousands separator looks like
-// in a content stream, hands the adapter "1. 197,44" for 1.197,44. The old
+// in a content stream, hands the adapter "1. 163,27" for 1.163,27. The old
 // anchor's character class held no space, so it stopped at the group mark:
-// the row booked 197,44 and kept the thousand as the last word of its
+// the row booked 163,27 and kept the thousand as the last word of its
 // description. Every figure on an ICS statement that reaches four digits is
 // grouped, which includes all four statement totals and both limit figures.
 
@@ -29,7 +29,7 @@ function aSplitRunStatementText(): string
         throw new RuntimeException('Could not read the redacted ICS text fixture.');
     }
 
-    return str_replace('197,44', '1.197,44', $source);
+    return str_replace('163,27', '1.163,27', $source);
 }
 
 /** The same statement drawn cell by cell, every grouped figure split at its group mark. */
@@ -162,16 +162,16 @@ it('puts a space inside a figure its generator drew as two runs', function (): v
     $text = (new PdfTextExtractor('/usr/bin/this-binary-does-not-exist'))->extract($this->statement);
 
     // The mechanism, before any adapter reads it: the euro column reads
-    // "1. 197,44" and the statement totals read "1. 416,50".
-    expect($text)->toMatch('/\s1\.\s197,44\s+Af\b/')
-        ->and($text)->toMatch('/€\s+1\.\s416,50\s+Af\b/');
+    // "1. 163,27" and the statement totals read "1. 396,85".
+    expect($text)->toMatch('/\s1\.\s163,27\s+Af\b/')
+        ->and($text)->toMatch('/€\s+1\.\s396,85\s+Af\b/');
 })->group('phase-3');
 
 it('books the whole grouped figure rather than the part after the space', function (): void {
     $groundTruth = aSplitRunRows(aSplitRunCommittedTextExtractor(), $this->statement);
     $viaTextLayer = aSplitRunRows(new PdfTextExtractor('/usr/bin/this-binary-does-not-exist'), $this->statement);
 
-    expect($groundTruth)->toContain(['2026-01-30', 'CLAUDE.AI SUBSCRIPTION ANTHROPIC.COM', -119_744])
+    expect($groundTruth)->toContain(['2026-01-29', 'NOTELY.IO SUBSCRIPTION NOTELY.IO', -116_327])
         ->and($viaTextLayer)->toBe($groundTruth);
 })->group('phase-3');
 
@@ -189,10 +189,10 @@ it('reads the grouped totals and limits off a statement drawn the same way', fun
 
     $summary = $adapter->statementMetadata();
 
-    expect($summary?->closingBalanceMinor)->toBe(-139685)
-        ->and($summary?->extras['totalChargesMinor'] ?? null)->toBe(-139685)
-        ->and($summary?->extras['creditLimitMinor'] ?? null)->toBe(250_000)
-        ->and($summary?->extras['minimumDueMinor'] ?? null)->toBe(139685);
+    expect($summary?->closingBalanceMinor)->toBe(-139_685)
+        ->and($summary?->extras['totalChargesMinor'] ?? null)->toBe(-139_685)
+        ->and($summary?->extras['creditLimitMinor'] ?? null)->toBe(300_000)
+        ->and($summary?->extras['minimumDueMinor'] ?? null)->toBe(139_685);
 })->group('phase-3');
 
 it('still reads the letterhead and the totals off a text layer holding a byte that is not UTF-8', function (): void {
@@ -222,6 +222,6 @@ it('still reads the letterhead and the totals off a text layer holding a byte th
 
     $summary = $adapter->statementMetadata();
 
-    expect($summary?->closingBalanceMinor)->toBe(-139685)
+    expect($summary?->closingBalanceMinor)->toBe(-139_685)
         ->and($summary?->paymentDueDate?->toDateString())->toBe('2026-03-08');
 })->group('phase-3');

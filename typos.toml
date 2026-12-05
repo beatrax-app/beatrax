@@ -255,6 +255,6 @@ extend-exclude = [
   # uses, and this file is generated from ICU rather than written here.
   "Modules/Ledger/Resources/currency-names.json",
   "database/seeders/data/",
-  "scripts/anonymize_*.php",
+  "scripts/anonymize_receipt_eml.php",
   "scripts/synthesise_*.php",
 ]

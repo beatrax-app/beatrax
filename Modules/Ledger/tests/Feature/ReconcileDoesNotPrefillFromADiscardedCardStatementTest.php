@@ -82,6 +82,6 @@ it('still prefills from a card statement whose import was confirmed', function (
 
     Livewire::actingAs($this->user)
         ->test(ReconcilePage::class, ['accountId' => $card->id])
-        ->assertSet('statementBalance', '-1396.85')
+        ->assertSet('statementBalance', '-1,396.85')
         ->assertSet('statementDate', '2026-07-15');
 });

@@ -29,9 +29,9 @@ it('opens with a prefilled pattern, submits, launches the system browser, and di
     });
 
     Livewire::test(SuggestMappingModal::class)
-        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
-        ->assertSet('pattern', 'SHELL*PIETER*')
-        ->set('name', 'Shell Pieter')
+        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
+        ->assertSet('pattern', 'SHELL*DOKTER*')
+        ->set('name', 'Shell Dokter')
         ->call('submit')
         ->assertDispatched('toast')
         ->assertDispatched('modal-close');
@@ -40,12 +40,12 @@ it('opens with a prefilled pattern, submits, launches the system browser, and di
     $url = $this->shell->openCalls[0];
     expect($url)->toStartWith('https://github.com/');
     expect($captured)->toHaveCount(1);
-    expect($captured[0]->pattern)->toBe('SHELL*PIETER*');
+    expect($captured[0]->pattern)->toBe('SHELL*DOKTER*');
 });
 
 it('does not launch the system browser when name is empty (validation error)', function (): void {
     Livewire::test(SuggestMappingModal::class)
-        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
+        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
         ->set('name', '')
         ->call('submit')
         ->assertSet('submitError', 'Name is required.');
@@ -109,8 +109,8 @@ it('records no contribution when the platform did not take the URL', function ()
     });
 
     Livewire::test(SuggestMappingModal::class)
-        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*PIETER*')
-        ->set('name', 'Shell Pieter')
+        ->dispatch('suggest-mapping:open', rawDescription: 'SHELL*DOKTER*')
+        ->set('name', 'Shell Dokter')
         ->call('submit')
         ->assertNotDispatched('modal-close')
         ->assertSet('submitError', Lang::get('community::suggest.errors.browser_refused'));

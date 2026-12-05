@@ -6,7 +6,7 @@ return [
     'heading' => 'Rinomina questa controparte',
     'raw_label' => 'Codice misterioso (dal tuo estratto conto)',
     'friendly_label' => 'Nome leggibile',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => 'Ricorda ":raw" con questo nome',
     'remember_help' => 'Le importazioni future riceveranno automaticamente lo stesso nome.',

@@ -34,16 +34,16 @@ function suggestMapping(string $pattern, string $name): void
 
 it('keeps the date a contribution was made when its name is corrected', function (): void {
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-03-04 09:15:00'));
-    suggestMapping('SHELL*PIETER*', 'Shell Pieter');
+    suggestMapping('SHELL*DOKTER*', 'Shell Dokter');
 
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-08-19 21:40:00'));
-    suggestMapping('SHELL*PIETER*', 'Shell Pieter BV');
+    suggestMapping('SHELL*DOKTER*', 'Shell Dokter BV');
 
     $row = DB::table('community_merchant_mappings')->where('user_id', $this->user->id)->sole();
 
     expect($row->created_at)->toStartWith('2026-03-04 09:15:00')
         ->and($row->updated_at)->toStartWith('2026-08-19 21:40:00')
-        ->and($row->name)->toBe('Shell Pieter BV');
+        ->and($row->name)->toBe('Shell Dokter BV');
 });
 
 it('stamps a first contribution with the moment it was made', function (): void {
@@ -58,7 +58,7 @@ it('stamps a first contribution with the moment it was made', function (): void 
 
 it('leaves another pattern of the reader\'s own untouched', function (): void {
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-03-04 09:15:00'));
-    suggestMapping('SHELL*PIETER*', 'Shell Pieter');
+    suggestMapping('SHELL*DOKTER*', 'Shell Dokter');
 
     CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-08-19 21:40:00'));
     suggestMapping('ALBERT*HEIJN*', 'Albert Heijn');
@@ -68,6 +68,6 @@ it('leaves another pattern of the reader\'s own untouched', function (): void {
         ->orderBy('pattern')
         ->pluck('created_at', 'pattern');
 
-    expect($rows['SHELL*PIETER*'])->toStartWith('2026-03-04 09:15:00')
+    expect($rows['SHELL*DOKTER*'])->toStartWith('2026-03-04 09:15:00')
         ->and($rows['ALBERT*HEIJN*'])->toStartWith('2026-08-19 21:40:00');
 });

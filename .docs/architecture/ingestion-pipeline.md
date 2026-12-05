@@ -180,7 +180,7 @@ adapter already classified as `refund`/`fee`/`adjustment`. Its algorithm:
    above, and the half `TransferPairer` needs a transfer type on before it
    will pair the two. The card statement carries no counterparty IBAN for
    either arm of step 2 to match, so before this the monthly settlement
-   read as a second salary — €512.38 of it on the committed ICS fixture,
+   read as a second salary — €512,38 of it on the committed ICS fixture,
    every month, on the dashboard and in every report. A merchant refund
    credited to a card takes the same answer, which excludes it from both
    flows rather than counting it as earnings; the type a refund wants is

@@ -6,7 +6,7 @@ return [
     'heading' => 'Bu karşı tarafı yeniden adlandır',
     'raw_label' => 'Gizemli kod (hesap ekstrenden)',
     'friendly_label' => 'Anlaşılır ad',
-    'friendly_placeholder' => 'Shell — DOKTER LINDE',
+    'friendly_placeholder' => 'Shell — Dokter Lindeboomstraat',
 
     'remember' => '":raw" ifadesini bu adla hatırla',
     'remember_help' => 'Gelecekteki içe aktarmalar aynı adı otomatik olarak alır.',

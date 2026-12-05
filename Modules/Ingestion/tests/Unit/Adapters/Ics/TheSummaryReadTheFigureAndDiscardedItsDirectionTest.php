@@ -69,11 +69,11 @@ it('stores a Bij balance as a credit rather than as the same amount owed', funct
 
     expect($metadata)->toBeInstanceOf(StatementSummaryData::class);
     /** @var StatementSummaryData $metadata */
-    // The fixture's summary reads "€ 93,04 Bij  € 0,00 Bij  € 43,71 Af
-    // € 49,33 Bij": the card opens in credit and, after one purchase, closes in
+    // The fixture's summary reads "€ 93,04 Bij  € 0,00 Bij  € 55,56 Af
+    // € 37,48 Bij": the card opens in credit and, after one purchase, closes in
     // credit. Both balances were stored negative while the marker was dropped.
     expect($metadata->openingBalanceMinor)->toBe(9304);
-    expect($metadata->closingBalanceMinor)->toBe(4933);
+    expect($metadata->closingBalanceMinor)->toBe(3748);
     expect($metadata->openingBalanceCurrency)->toBe('EUR');
     expect($metadata->closingBalanceCurrency)->toBe('EUR');
 })->group('phase-3');
@@ -91,7 +91,7 @@ it('signs the two informational total columns by their own markers too', functio
     $extras = $metadata->extras;
 
     expect($extras['totalReceivedMinor'])->toBe(0);
-    expect($extras['totalChargesMinor'])->toBe(-4371);
+    expect($extras['totalChargesMinor'])->toBe(-5556);
 })->group('phase-3');
 
 // The arithmetic is the part that outlives this fixture: a statement closes on
@@ -119,7 +119,7 @@ it('bills the one purchase the credit statement carries', function (): void {
     $dtos = iterator_to_array($this->adapter->parse($this->tinyPdf, $this->resolver), false);
 
     expect($dtos)->toHaveCount(1);
-    expect($dtos[0]->amountMinor)->toBe(-4371);
+    expect($dtos[0]->amountMinor)->toBe(-5556);
     expect($dtos[0]->currency)->toBe('EUR');
     expect($dtos[0]->postedAt->toDateString())->toBe('2026-02-20');
     expect($dtos[0]->bookedAt->toDateString())->toBe('2026-02-21');
