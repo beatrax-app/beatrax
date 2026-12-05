@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
+use Illuminate\Foundation\Testing\TestCase;
 use Modules\DriftAlerts\Tests\Support\DriftAlertFixture;
 use Tests\Helpers\LivewireRoundTrip;
 
@@ -44,22 +44,19 @@ function driftThresholdOf(int $seriesId): ?int
     return $stored === null ? null : (int) $stored;
 }
 
-function driftThresholdEditorSnapshot(int $seriesId): string
+function driftThresholdEditorSnapshot(TestCase $test, int $seriesId): string
 {
-    return LivewireRoundTrip::snapshotFor(
-        (string) Livewire::mount('drift-alerts.drift-threshold-editor', [
-            'recurringSeriesId' => $seriesId,
-            'currentValue' => null,
-            'currentValueLoaded' => true,
-        ]),
-        'drift-alerts.drift-threshold-editor',
-    );
+    return LivewireRoundTrip::snapshotOf($test, 'drift-alerts.drift-threshold-editor', [
+        'recurringSeriesId' => $seriesId,
+        'currentValue' => null,
+        'currentValueLoaded' => true,
+    ]);
 }
 
 it('refuses a payload that moves the save onto a second series', function (): void {
     $response = LivewireRoundTrip::tamper(
         $this,
-        driftThresholdEditorSnapshot($this->onScreen),
+        driftThresholdEditorSnapshot($this, $this->onScreen),
         ['recurringSeriesId' => $this->neighbor],
         [['path' => '', 'method' => 'save', 'params' => [50]]],
     );
@@ -73,7 +70,7 @@ it('refuses a payload that moves the save onto a second series', function (): vo
 it('still writes the threshold of the series the editor was mounted for', function (): void {
     LivewireRoundTrip::tamper(
         $this,
-        driftThresholdEditorSnapshot($this->onScreen),
+        driftThresholdEditorSnapshot($this, $this->onScreen),
         [],
         [['path' => '', 'method' => 'save', 'params' => [50]]],
     )->assertOk();
