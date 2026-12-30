@@ -558,3 +558,24 @@ jobs:
               # false here, or the test runs in neither root. Run from the repo
               # root so the budget resolves at its own path.
               run: python3 .github/scripts/skip-budget.py --job "mobile-app quality" --junit mobile-app/junit-mobile.xml
+
+    # Reef holds each translation to its English source and the code to the
+    # keys, as reef.toml says. It reads files alone. It is on trial and holds
+    # nothing up: `continue-on-error` keeps this workflow green whatever it
+    # finds, and `quality (PHP 8.5)` does not wait for it. The first run builds
+    # Reef from source, as it has no release yet; later ones build on a cache.
+    translations:
+        name: translations (Reef, on trial)
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        continue-on-error: true
+        steps:
+            - name: Check out the source
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Check the translations
+              uses: nightworksio/reef@4c8c53ecda9dbe1ade375005c23dc27cf7cb651d  # main, no release yet
+              with:
+                  command: check
