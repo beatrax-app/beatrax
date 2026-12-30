@@ -1,0 +1,86 @@
+# Reef's settings for this app: https://github.com/nightworksio/reef
+#
+# `reef check` holds every translation to its English source, and the code to
+# the keys. It reads files alone and asks no translation service anything.
+
+[project]
+source = "en"
+# The cases of Modules/Core/Public/Enums/Locale.php, without English.
+locales = [
+    "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "it", "lt",
+    "lv", "nb", "nl", "pl", "pt", "ro", "sk", "sl", "sr", "sv", "tr", "uk",
+]
+truth = "files"
+layer = "actions"
+
+# mobile-app/Modules and mobile-app/lang are links to the trees below, so the
+# mobile app needs no catalog of its own.
+[[catalog]]
+format = "laravel-php"
+path = "Modules/*/Resources/lang/{locale}/*.php"
+
+# The three modules whose provider gives loadModuleResources() another name
+# than the module's own in lower case.
+[[catalog]]
+format = "laravel-php"
+path = "Modules/DevMode/Resources/lang/{locale}/*.php"
+namespace = "dev"
+
+[[catalog]]
+format = "laravel-php"
+path = "Modules/DriftAlerts/Resources/lang/{locale}/*.php"
+namespace = "drift-alerts"
+
+[[catalog]]
+format = "laravel-php"
+path = "Modules/EmailScan/Resources/lang/{locale}/*.php"
+namespace = "email-scan"
+
+# What iOS asks permission with, which the mobile build reads.
+[[catalog]]
+format = "laravel-php"
+path = "Modules/Mobile/Resources/ios/lang/{locale}/*.php"
+
+# lang/{locale}/*.php is not here: its English is the framework's own, in
+# vendor/, so Reef has no source to hold it to. FrameworkTranslationArchTest
+# holds those files.
+
+[scan]
+frameworks = ["laravel", "blade"]
+dynamic = [
+    "purpose-strings.*",          # read by the iOS build, by no code of Laravel's
+    "recurring::review.snooze_*", # SnoozeWindow::labelKey() builds it
+]
+
+# What else takes a key, beside Lang::get() and Lang::choice().
+[[scan.call]]
+framework = "laravel"
+name = "Lang::arms"
+key = 0
+
+[[scan.call]]
+framework = "laravel"
+name = "CopyLine::of"
+key = 0
+values = 1
+
+[[scan.call]]
+framework = "laravel"
+name = "CopyLine::plural"
+key = 0
+values = 2
+
+[[scan.call]]
+framework = "laravel"
+name = "CopyParam::line"
+key = 0
+
+[checks]
+# Every locale is complete here, as TranslationParityArchTest asks.
+missing = "error"
+orphans = "error"
+# Most of these are sentences with room to grow, and 1.4 names 661 of them.
+length = { default = "warn", max_ratio = 1.8, min_source = 50 }
+
+[pseudo]
+locale = "en-XA"
